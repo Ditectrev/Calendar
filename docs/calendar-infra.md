@@ -7,7 +7,7 @@ cursor:
 
 Checked 11 December 2026 against the v1 in [calendar-requirements.md](calendar-requirements.md), the Expo pick in [calendar-stack.md](calendar-stack.md), and the on-device sentence in [calendar-ai.md](calendar-ai.md). Prices are what the vendor page showed that day. They are list prices in US dollars unless the page names another currency. Checkout can add local tax; Apple’s membership page says the dollar amount is also offered in local currency where available, and it does not print a euro figure. Nothing below is a user count, a request forecast, or a revenue estimate.
 
-v1 is a phone app. It reads and writes the Google, iCloud, and Microsoft calendars the person already has. The sentence parser runs on the phone. There is no booking server and no new calendar server.
+v1 is a phone app. It reads and writes the Google, iCloud, and Microsoft calendars the person already has. The sentence parser runs on the phone. There is no booking server and no new calendar server. Email sign-in is a separate 6-digit code. That account holds the email and the session. It does not hold the calendar.
 
 ## The short picture
 
@@ -20,9 +20,9 @@ v1 is a phone app. It reads and writes the Google, iCloud, and Microsoft calenda
 | Microsoft Entra app registration, Graph calendar | 0 | The phone signs in and calls the person’s calendar. |
 | iCloud CalDAV | 0 to the developer | The person uses the iCloud account they already have. |
 | On-device sentence parse | 0 | No model API. |
-| Appwrite, Supabase, or Firebase | not used | No app sign-in, user database, stored calendar, model key, or subscription flag. |
+| Appwrite Auth, email OTP only | 0 on the Free plan | The email and the session. Events stay on Google, iCloud, and Microsoft. |
 
-This note does not know whether an Apple membership, a Play Console account, or a domain already exists. An account that already exists is not charged again for this app. If none of the three exists yet, the published list prices add to **25 USD once** and **110.81 USD each year** before local tax. The yearly figure uses Porkbun’s `.com` price for the domain line.
+This note does not know whether an Apple membership, a Play Console account, or a domain already exists. An account that already exists is not charged again for this app. If none of the three exists yet, the published list prices add to **25 USD once** and **110.81 USD each year** before local tax. The yearly figure uses Porkbun’s `.com` price for the domain line. Appwrite’s Free plan, below, does not add a line to that sum.
 
 A free app pays no store commission. The commission rates further down apply only if a paid tier is sold later. v1 ships free, so those rates have nothing to multiply. No revenue is estimated here.
 
@@ -80,17 +80,19 @@ The two home-screen widgets render on the phone from a snapshot the app already 
 
 The Expo SDK is free and open source. [Expo’s pricing page](https://expo.dev/pricing/), read 11 December 2026, prices the cloud services separately. The Free plan is **0 USD per month** and includes 15 Android builds and 15 iOS builds, a low-priority queue, 60 minutes of CI, store submit, and updates to 1,000 monthly active users. Starter is **19 USD per month** plus usage, with 45 USD of build credit. Production is **199 USD per month** plus usage, with 225 USD of build credit. The Free plan cannot incur overage. A local release build uses Xcode, included with the Apple membership, and the Android SDK. The cloud plans are a choice. v1 does not require a paid Expo plan, and it does not require Expo Update.
 
-## Appwrite, Supabase, and Firebase
+## Email OTP: Appwrite
 
-v1 does not need Appwrite, Supabase, or Firebase. There is no app account, no user database, no copy of the calendar stored for the developer, no model API key, and no subscription flag.
+Google and Microsoft still use OAuth on the phone, and iCloud still uses an app-specific password or Apple Account authorization. Events stay in those accounts. Calendar sets, alert choices, and the composer draft stay on the phone. The sentence parser is local code, so there is no model key. The app is free, so there is no subscription flag. Local alerts do not use Firebase Cloud Messaging.
 
-Sign-in is the calendar the person already has. Google and Microsoft use OAuth on the phone. iCloud uses an app-specific password or Apple Account authorization. Events stay in those accounts. Calendar sets, alert choices, and the composer draft stay on the phone. The sentence parser is local code, so there is no key to hide. The app is free, so there is no entitlement to record. Local alerts do not use Firebase Cloud Messaging.
+The new sign-in is an email code for the app itself. **Appwrite** is the pick, and only for that code.
 
-One of those products, or any other backend, is in play only when a later feature has to live off the phone:
+Appwrite’s [Email OTP](https://appwrite.io/docs/products/auth/email-otp) page sends a 6-digit code and says that code does not need a deep link on a mobile app. [Message templates](https://appwrite.io/docs/products/auth/message-templates) say Appwrite Cloud has a default SMTP server that sends generic emails to get you started. The [pricing page](https://appwrite.io/pricing.md), read 11 December 2026, lists the Free plan at **0 USD**, with **75,000 monthly active users**, 2 projects, and projects that pause after 1 week of inactivity. Usage limits are shared across those projects. The Auth table does not publish a separate count of auth emails. Custom SMTP, which is what changes the template and removes Appwrite’s branding, is marked off the Free plan. The same page includes it on Start, from **10 USD a month**, and on Pro, from **25 USD a month**. The message-templates doc says custom SMTP is available on Pro and higher. Both lines are on Appwrite’s own pages. v1 can send the generic code from the default server. The paid SMTP line is the later step for a branded sender, not a requirement for the code.
 
-- **Paid entitlement.** A later price can be a purchase from the App Store or Google Play, and those stores keep the receipt. A backend is needed when that payment has to be stored and checked off the device, so a server feature can be unlocked from a record you control.
-- **A server model key.** A hosted model cannot ship its API key inside the app. Something off the phone has to hold the key and make the call. v1 does not make that call.
-- **Booking.** A link someone else opens needs a place to record the slot they took. That store is the later server in the next section. Appwrite, Supabase, and Firebase are ways to hold it. This note does not pick one, and it does not price them.
+Supabase also has a 6-digit email code. Its [passwordless guide](https://supabase.com/docs/guides/auth/auth-email-passwordless), updated 1 December 2026, says the email template decides link or code, and the code is `{{ .Token }}`. The [pricing page](https://supabase.com/pricing) lists the Free plan at **0 USD** with **50,000 monthly active users**, and says free projects pause after 1 week of inactivity. The mail path is why it is not the pick. The [custom SMTP guide](https://supabase.com/docs/guides/auth/auth-smtp), updated 8 December 2026, says the built-in server sends only to addresses on the project’s team, is capped at **2 messages per hour** on every plan, and is not meant for production. Custom SMTP works on the Free plan. Turning it on in the dashboard changes the limit to **30 messages per hour**. A real user needs that second mail vendor before the first code arrives.
+
+Firebase Authentication’s passwordless email is a link, not a code the person types. The [limits page](https://firebase.google.com/docs/auth/limits), updated 9 December 2026, caps email-link sign-in emails at **5 per day** on the Spark plan and **25,000 per day** on the Blaze plan. The [pricing page](https://firebase.google.com/pricing) includes other Authentication services on the no-cost Spark plan and prices phone SMS on its own. A typed email code is not a published Firebase method, and the link has to open back into the app.
+
+Paid entitlement, a server model key, and a booking page are still later, and they are not this Auth project. A later price can be a purchase from the App Store or Google Play, and those stores keep the receipt. A backend record is needed when that payment has to be checked off the device. A hosted model cannot ship its API key inside the app. A link someone else opens needs a place to record the slot they took. Those three are the next section. This note does not put them in the Appwrite project, and it does not pick a vendor for them.
 
 ## What a later server would add
 
@@ -140,3 +142,11 @@ Google Play’s [service fees](https://support.google.com/googleplay/android-dev
 22. Porkbun, `.com` at 11.81 USD, breakdown updated 1 November 2026. https://porkbun.com/about
 23. Expo services pricing. https://expo.dev/pricing/
 24. Cloudflare Workers pricing, Free and Paid plans and Workers KV. https://developers.cloudflare.com/workers/platform/pricing/
+25. Appwrite Email OTP, a 6-digit code. https://appwrite.io/docs/products/auth/email-otp
+26. Appwrite message templates, default SMTP server. https://appwrite.io/docs/products/auth/message-templates
+27. Appwrite Cloud pricing, Free plan at 0 USD and 75,000 monthly active users. https://appwrite.io/pricing.md
+28. Supabase passwordless email, magic link or OTP. Updated 1 December 2026. https://supabase.com/docs/guides/auth/auth-email-passwordless
+29. Supabase pricing, Free plan at 0 USD and 50,000 monthly active users. https://supabase.com/pricing
+30. Supabase custom SMTP, 2 messages per hour on the built-in server. Updated 8 December 2026. https://supabase.com/docs/guides/auth/auth-smtp
+31. Firebase Authentication limits, email-link sign-in emails. Updated 9 December 2026. https://firebase.google.com/docs/auth/limits
+32. Firebase pricing, Spark plan Authentication. https://firebase.google.com/pricing
