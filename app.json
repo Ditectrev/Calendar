@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Daily Plan",
+    "slug": "daily-plan",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "dailyplan",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ditectrev.dailyplan"
+    },
+    "android": {
+      "package": "com.ditectrev.dailyplan",
+      "adaptiveIcon": {
+        "backgroundColor": "#EFEAE3",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-sqlite"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
