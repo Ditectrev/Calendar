@@ -80,6 +80,10 @@ Google Calendar itself is HTTPS after that sign-in. The official Node client is 
 
 **[jkbrzt/rrule](https://github.com/jkbrzt/rrule)** (3,760 stars). Last push 23 November 2026, 21:40. The `LICENCE` file is the 3-clause BSD text (source notice, binary notice, no endorsement). GitHub reports the SPDX id as `NOASSERTION`. It expands iCalendar recurrence rules. ical.js already expands them and parses the rest of the component, so rrule is the library to add when the repeat logic should be separate from the parser. **[ggaabe/rrule-temporal](https://github.com/ggaabe/rrule-temporal)** (127 stars, MIT, last push 6 December 2026, 19:39) is the Temporal-shaped one, and it is younger and smaller.
 
+## Cal.diy
+
+**[calcom/cal.diy](https://github.com/calcom/cal.diy)** (50,745 stars). MIT. Last push 13 November 2026, 20:35. The repository description is "Scheduling infrastructure for absolutely everyone." The README calls it the community-driven, fully open-source scheduling platform, a fork of Cal.com with the enterprise code removed, and a self-hosted Next.js app (tRPC, Prisma, PostgreSQL, Docker). Google Calendar and Microsoft Graph appear as server OAuth apps, with redirect URLs under `/api/integrations/googlecalendar/callback` and `/api/integrations/office365calendar/callback`, so the booking site can read availability. The README's integration list has no iCloud or CalDAV entry, and the stack is a web server, not an Expo client: no React Native day, week, or month, and no home-screen widgets. This phone app does not take it as a dependency.
+
 ## What this search left out
 
 Full calendar applications showed up in broader queries and were set aside. The useful maintained code is the libraries above. Native CalDAV stacks such as DAVx5 and `dav4jvm` are Kotlin or Java and do not run inside the Expo JavaScript client. Go and PHP CalDAV servers are the same kind of miss.
@@ -103,3 +107,4 @@ Full calendar applications showed up in broader queries and were set aside. The 
 15. date-fns README license line. https://github.com/date-fns/date-fns
 16. Luxon repository metadata. https://github.com/moment/luxon
 17. fullcalendar/temporal-polyfill workspace `package.json` license field. https://github.com/fullcalendar/temporal-polyfill
+18. cal.diy README (scheduling platform, Next.js, Prisma, PostgreSQL) and repository metadata, read 11 December 2026. https://github.com/calcom/cal.diy
