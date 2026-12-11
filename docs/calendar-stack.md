@@ -5,7 +5,7 @@ cursor:
 
 # Mobile stack
 
-Checked 11 December 2026 against the must-haves in [calendar-requirements.md](calendar-requirements.md). The comparison that produced the pick is React Native, Flutter, and native Swift + Kotlin. NativeScript is answered below and does not replace the pick.
+Checked 11 December 2026 against the must-haves in [calendar-requirements.md](calendar-requirements.md). The comparison that produced the pick is React Native, Flutter, and native Swift + Kotlin. NativeScript and Ionic are answered below and do not replace the pick.
 
 **Pick: React Native, on Expo.** One TypeScript app ships the iPhone and Android views and the create/edit path in the same release. The same project also owns the two home-screen widgets, the Google / iCloud / Microsoft sync client, and the English and Portuguese sentence parser.
 
@@ -45,6 +45,12 @@ NativeScript should not replace Expo. It can ship one TypeScript interface to iP
 
 Google, iCloud, and Microsoft stay HTTP and CalDAV from shared TypeScript either way. NativeScript can call EventKit from TypeScript on iPhone. That call has no Android counterpart, and it hides the sync state this app has to show, so it does not improve the shared write path.
 
+## Ionic
+
+Ionic should not replace Expo. With Capacitor, one web UI ships to both phones in the same release, so the day, week, month, and composer can match. Google Calendar, Microsoft Graph, and iCloud CalDAV are HTTP from that page. `ical.js` runs in the WebView. That is the same client the Expo app uses, not a better one.
+
+The widgets do not run in that WebView. Home-screen widgets are a WidgetKit process on iOS and a Glance or `AppWidgetProvider` process on Android. The Ionic app can write a snapshot and ask the system to reload. `capacitor-widget-bridge` does that handoff, and the widget layout stays Swift and Android layout code you add yourself. A third-party plugin can also draw an SVG template inside a native widget extension. That template is a separate layout from the Ionic screens, and a list of event titles plus a month of colored marks is a text layout, which Expo already writes in the app project.
+
 ## Sources
 
 1. Proposed v1 must-haves in [calendar-requirements.md](calendar-requirements.md), in particular items 1, 3, 5, 8, 10, and 11.
@@ -58,3 +64,6 @@ Google, iCloud, and Microsoft stay HTTP and CalDAV from shared TypeScript either
 9. NativeScript, iOS widgets (`ns widget ios` generates a Swift WidgetKit extension). https://docs.nativescript.org/guide/widgets-ios
 10. NativeScript changelog: `ns widget ios` added in 8.9.0 (27 February 2025); later widget fixes are iOS-only, through 9.0.5 (6 March 2026). https://github.com/NativeScript/NativeScript/blob/main/CHANGELOG.md
 11. NativeScript, sample Android widget (XML layout, `AppWidgetProvider`, manifest). https://github.com/NativeScript/sample-Android-Widgets
+12. HybridMob, "Home screen widgets and iOS Live Activities for Ionic apps." The widget does not run in the WebView. https://hybridmob.com/tutorials/ionic-widgets-live-activities-capacitor
+13. `capacitor-widget-bridge` for Capacitor 9. Shared storage and a timeline reload. The WidgetKit extension and the Android `AppWidgetProvider` are still yours to create. https://github.com/kisimediaDE/capacitor-widget-bridge/
+14. `@capgo/capacitor-widget-kit`. SVG template widgets or a full native Swift/Kotlin widget, still outside the Ionic UI. https://github.com/Cap-go/capacitor-widget-kit
