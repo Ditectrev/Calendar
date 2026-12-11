@@ -51,6 +51,23 @@ Ionic should not replace Expo. With Capacitor, one web UI ships to both phones i
 
 The widgets do not run in that WebView. Home-screen widgets are a WidgetKit process on iOS and a Glance or `AppWidgetProvider` process on Android. The Ionic app can write a snapshot and ask the system to reload. `capacitor-widget-bridge` does that handoff, and the widget layout stays Swift and Android layout code you add yourself. A third-party plugin can also draw an SVG template inside a native widget extension. That template is a separate layout from the Ionic screens, and a list of event titles plus a month of colored marks is a text layout, which Expo already writes in the app project.
 
+## How active the code is
+
+Read from the public GitHub repository API on 11 December 2026, in the evening Europe/Amsterdam. Stars are `stargazers_count`. Last push is `pushed_at`, converted here from UTC to Europe/Amsterdam (UTC+1). Commit counts are the default-branch commits API since 11 November 2026, 00:00 UTC. That API returns at most 100 commits per page. A row marked 100+ filled the page, and the date span is the oldest and newest commit on that page, so there are more commits before the start of the span. No download counts are listed. None of these pages published one.
+
+| Stack | Repository | Stars | Last push | Commits since 11 Nov 2026 | Latest published release |
+| --- | --- | --- | --- | --- | --- |
+| Flutter | [flutter/flutter](https://github.com/flutter/flutter) | 181,641 | 11 Dec 2026, 18:49 | 100+ (9–11 Dec) | Stable 3.50, live on the docs site on 11 Nov 2026. GitHub Releases for this repo are not the stable channel. |
+| React Native | [react/react-native](https://github.com/react/react-native) | 127,099 | 11 Dec 2026, 18:38 | 100+ (6–11 Dec) | [0.89.0](https://github.com/react/react-native/releases/tag/v0.89.0), 9 Dec 2026, 18:27 |
+| Swift | [swiftlang/swift](https://github.com/swiftlang/swift) | 70,688 | 11 Dec 2026, 18:50 | 100+ (9–11 Dec) | [6.4.3](https://github.com/swiftlang/swift/releases/tag/swift-6.4.3-RELEASE), 20 Nov 2026, 20:07 |
+| Expo | [expo/expo](https://github.com/expo/expo) | 54,112 | 11 Dec 2026, 18:53 | 100+ (10–11 Dec) | Package tags, not one SDK tag. Newest page published 9 Dec 2026, 23:32, including an "SDK 59 branch cut" note. |
+| Kotlin | [JetBrains/kotlin](https://github.com/JetBrains/kotlin) | 53,792 | 11 Dec 2026, 18:51 | 100+ (10–11 Dec) | [2.5.0](https://github.com/JetBrains/kotlin/releases/tag/v2.5.0), 2 Dec 2026, 12:33 |
+| Ionic | [ionic-team/ionic-framework](https://github.com/ionic-team/ionic-framework) | 52,794 | 11 Dec 2026, 18:23 | 100+ (12 Nov–11 Dec) | [9.1.0](https://github.com/ionic-team/ionic-framework/releases/tag/v9.1.0), 9 Dec 2026, 20:27 |
+| NativeScript | [NativeScript/NativeScript](https://github.com/NativeScript/NativeScript) | 25,716 | 11 Dec 2026, 09:06 | 96 (12 Nov–10 Dec) | Prerelease `@nativescript/vite@8.4.0-next.2` on 8 Dec 2026, 02:03. Newest non-prerelease on the first page is `@nativescript/webpack@5.0.43` on 2 Dec 2026, 21:23. Core 9.1.4 was 13 Nov 2026, 01:09. |
+| Capacitor | [ionic-team/capacitor](https://github.com/ionic-team/capacitor) | 17,268 | 11 Dec 2026, 18:46 | 47 (11 Nov–11 Dec) | [9.2.0](https://github.com/ionic-team/capacitor/releases/tag/9.2.0), 11 Dec 2026, 18:16 |
+
+Every repository was pushed on 11 December 2026. Flutter, React Native, Swift, Expo, and Kotlin each landed at least 100 default-branch commits in a few days of that month. Ionic's page also filled at 100, spread back to 12 November. NativeScript's 96 commits and Capacitor's 47 are the whole window. That pace does not change the pick. The widgets and the shared create path still decide it.
+
 ## Sources
 
 1. Proposed v1 must-haves in [calendar-requirements.md](calendar-requirements.md), in particular items 1, 3, 5, 8, 10, and 11.
@@ -67,3 +84,5 @@ The widgets do not run in that WebView. Home-screen widgets are a WidgetKit proc
 12. HybridMob, "Home screen widgets and iOS Live Activities for Ionic apps." The widget does not run in the WebView. https://hybridmob.com/tutorials/ionic-widgets-live-activities-capacitor
 13. `capacitor-widget-bridge` for Capacitor 9. Shared storage and a timeline reload. The WidgetKit extension and the Android `AppWidgetProvider` are still yours to create. https://github.com/kisimediaDE/capacitor-widget-bridge/
 14. `@capgo/capacitor-widget-kit`. SVG template widgets or a full native Swift/Kotlin widget, still outside the Ionic UI. https://github.com/Cap-go/capacitor-widget-kit
+15. GitHub repository, commits, and releases APIs for the eight repositories in the activity table, read 11 December 2026. Commit window starts 11 November 2026, 00:00 UTC. Flutter's GitHub Releases list is not used as the stable version.
+16. Flutter docs, "What's new," entry "11 November 2026: Release 3.50." https://docs.flutter.dev/release/whats-new and the stable list at https://docs.flutter.dev/release/release-notes
