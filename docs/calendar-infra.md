@@ -20,6 +20,7 @@ v1 is a phone app. It reads and writes the Google, iCloud, and Microsoft calenda
 | Microsoft Entra app registration, Graph calendar | 0 | The phone signs in and calls the person’s calendar. |
 | iCloud CalDAV | 0 to the developer | The person uses the iCloud account they already have. |
 | On-device sentence parse | 0 | No model API. |
+| Appwrite, Supabase, or Firebase | not used | No app sign-in, user database, stored calendar, model key, or subscription flag. |
 
 This note does not know whether an Apple membership, a Play Console account, or a domain already exists. An account that already exists is not charged again for this app. If none of the three exists yet, the published list prices add to **25 USD once** and **110.81 USD each year** before local tax. The yearly figure uses Porkbun’s `.com` price for the domain line.
 
@@ -78,6 +79,18 @@ The two home-screen widgets render on the phone from a snapshot the app already 
 ### Expo, if someone wants the cloud builds
 
 The Expo SDK is free and open source. [Expo’s pricing page](https://expo.dev/pricing/), read 11 December 2026, prices the cloud services separately. The Free plan is **0 USD per month** and includes 15 Android builds and 15 iOS builds, a low-priority queue, 60 minutes of CI, store submit, and updates to 1,000 monthly active users. Starter is **19 USD per month** plus usage, with 45 USD of build credit. Production is **199 USD per month** plus usage, with 225 USD of build credit. The Free plan cannot incur overage. A local release build uses Xcode, included with the Apple membership, and the Android SDK. The cloud plans are a choice. v1 does not require a paid Expo plan, and it does not require Expo Update.
+
+## Appwrite, Supabase, and Firebase
+
+v1 does not need Appwrite, Supabase, or Firebase. There is no app account, no user database, no copy of the calendar stored for the developer, no model API key, and no subscription flag.
+
+Sign-in is the calendar the person already has. Google and Microsoft use OAuth on the phone. iCloud uses an app-specific password or Apple Account authorization. Events stay in those accounts. Calendar sets, alert choices, and the composer draft stay on the phone. The sentence parser is local code, so there is no key to hide. The app is free, so there is no entitlement to record. Local alerts do not use Firebase Cloud Messaging.
+
+One of those products, or any other backend, is in play only when a later feature has to live off the phone:
+
+- **Paid entitlement.** A later price can be a purchase from the App Store or Google Play, and those stores keep the receipt. A backend is needed when that payment has to be stored and checked off the device, so a server feature can be unlocked from a record you control.
+- **A server model key.** A hosted model cannot ship its API key inside the app. Something off the phone has to hold the key and make the call. v1 does not make that call.
+- **Booking.** A link someone else opens needs a place to record the slot they took. That store is the later server in the next section. Appwrite, Supabase, and Firebase are ways to hold it. This note does not pick one, and it does not price them.
 
 ## What a later server would add
 
