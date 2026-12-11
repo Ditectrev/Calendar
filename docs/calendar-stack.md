@@ -5,7 +5,7 @@ cursor:
 
 # Mobile stack
 
-Checked 11 December 2026 against the must-haves in [calendar-requirements.md](calendar-requirements.md). The comparison is React Native, Flutter, and native Swift + Kotlin only.
+Checked 11 December 2026 against the must-haves in [calendar-requirements.md](calendar-requirements.md). The comparison that produced the pick is React Native, Flutter, and native Swift + Kotlin. NativeScript is answered below and does not replace the pick.
 
 **Pick: React Native, on Expo.** One TypeScript app ships the iPhone and Android views and the create/edit path in the same release. The same project also owns the two home-screen widgets, the Google / iCloud / Microsoft sync client, and the English and Portuguese sentence parser.
 
@@ -39,6 +39,12 @@ The sync client and the sentence parser then sit in the same language as the scr
 
 **Alerts are still a native schedule underneath the TypeScript app.** Per-calendar on, silent, or off, a custom lead time, dismiss of one occurrence, and a snooze longer than two hours are local notifications the app owns. Opening the app must not clear them, so a React effect on launch cannot be the owner. iOS keeps a small queue of pending local notifications, and the scheduler has to refill it. That limit is the operating system.
 
+## NativeScript
+
+NativeScript should not replace Expo. It can ship one TypeScript interface to iPhone and Android in the same release, so the shared views and the create/edit path are available. The widgets are a step back. From NativeScript 8.9 (27 February 2025), `ns widget ios` generates a WidgetKit extension whose home-screen layout is a Swift file. The 9.x line through 9.0.5 (6 March 2026) still has no Android version of that command. Android widgets follow NativeScript's own sample: a RemoteViews XML layout, an `AppWidgetProvider`, and a manifest receiver. The provider can be a TypeScript subclass. The layout cannot be the app's day or month screen. Expo writes both widget layouts in the project.
+
+Google, iCloud, and Microsoft stay HTTP and CalDAV from shared TypeScript either way. NativeScript can call EventKit from TypeScript on iPhone. That call has no Android counterpart, and it hides the sync state this app has to show, so it does not improve the shared write path.
+
 ## Sources
 
 1. Proposed v1 must-haves in [calendar-requirements.md](calendar-requirements.md), in particular items 1, 3, 5, 8, 10, and 11.
@@ -49,3 +55,6 @@ The sync client and the sentence parser then sit in the same language as the scr
 6. `ical.js`, the iCalendar library used by Thunderbird. https://github.com/kewisch/ical.js
 7. Dart `caldav` 1.5.0, published 9 January 2026. https://pub.dev/packages/caldav
 8. Dart `firstfloor_calendar`. https://pub.dev/packages/firstfloor_calendar
+9. NativeScript, iOS widgets (`ns widget ios` generates a Swift WidgetKit extension). https://docs.nativescript.org/guide/widgets-ios
+10. NativeScript changelog: `ns widget ios` added in 8.9.0 (27 February 2025); later widget fixes are iOS-only, through 9.0.5 (6 March 2026). https://github.com/NativeScript/NativeScript/blob/main/CHANGELOG.md
+11. NativeScript, sample Android widget (XML layout, `AppWidgetProvider`, manifest). https://github.com/NativeScript/sample-Android-Widgets
