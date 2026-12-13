@@ -7,7 +7,8 @@ import { readItems, storageWarning, writeItems } from '@/storage/local';
 type ItemsValue = {
   items: Item[];
   warning: string | null;
-  addItem: (draft: Draft) => void;
+  addItem: (draft: Draft) => string;
+  removeItem: (itemId: string) => void;
   toggleDone: (itemId: string, date: string, today: string) => void;
 };
 
@@ -33,7 +34,12 @@ export function ItemsProvider({ children }: { children: ReactNode }) {
       items,
       warning,
       addItem: (draft) => {
-        commit([createItem(draft, newId()), ...items]);
+        const item = createItem(draft, newId());
+        commit([item, ...items]);
+        return item.id;
+      },
+      removeItem: (itemId) => {
+        commit(items.filter((item) => item.id !== itemId));
       },
       toggleDone: (itemId, date, today) => {
         commit(items.map((item) => (item.id === itemId ? toggleDone(item, date, today) : item)));

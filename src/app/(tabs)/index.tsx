@@ -1,46 +1,33 @@
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AddButton } from '@/components/AddButton';
-import { AgendaList } from '@/components/AgendaList';
 import { MonthCard } from '@/components/MonthCard';
+import { ThemeSwitch } from '@/components/ThemeSwitch';
 import { useItems } from '@/data/ItemsProvider';
-import { formatLongDate, shiftMonth, todayISO } from '@/model/dates';
-import { dayOccurrences } from '@/model/schedule';
+import { shiftMonth, todayISO } from '@/model/dates';
 import { useTheme } from '@/theme/ThemeProvider';
 
 export default function MonthScreen() {
   const { colors } = useTheme();
-  const { items, warning, toggleDone } = useItems();
+  const { items, warning, addItem, removeItem } = useItems();
+  const insets = useSafeAreaInsets();
   const today = todayISO();
-  const [selected, setSelected] = useState(today);
-  const rows = dayOccurrences(items, selected);
+  const [cursor, setCursor] = useState(today);
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.bg }]}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.brandRow}>
-          <View>
-            <Text style={[styles.brand, { color: colors.ink }]}>Daily Plan</Text>
-            <Text style={[styles.sub, { color: colors.faint }]}>On this phone</Text>
-          </View>
-          <AddButton />
-        </View>
+      <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + 10 }]} keyboardShouldPersistTaps="handled">
+        <ThemeSwitch />
         {warning ? <Text style={[styles.warning, { color: colors.event }]}>{warning}</Text> : null}
         <MonthCard
-          selected={selected}
+          cursor={cursor}
           today={today}
           items={items}
-          onSelect={setSelected}
-          onShift={(delta) => setSelected((current) => shiftMonth(current, delta))}
-          onToday={() => setSelected(todayISO())}
-        />
-        <Text style={[styles.dayHeading, { color: colors.ink }]}>{formatLongDate(selected)}</Text>
-        <AgendaList
-          testID="selected-day"
-          sections={[{ rows }]}
-          empty="Nothing on this day."
-          onToggle={(itemId, date) => toggleDone(itemId, date, today)}
+          onShift={(delta) => setCursor((current) => shiftMonth(current, delta))}
+          onToday={() => setCursor(todayISO())}
+          onApply={addItem}
+          onRemove={removeItem}
         />
       </ScrollView>
     </View>
@@ -53,30 +40,11 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingHorizontal: 16,
-    paddingBottom: 32,
+    paddingBottom: 28,
     gap: 14,
-  },
-  brandRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-end',
-  },
-  brand: {
-    fontSize: 15,
-    fontWeight: '700',
-    letterSpacing: 0.2,
-  },
-  sub: {
-    fontSize: 13,
-    marginTop: 2,
   },
   warning: {
     fontSize: 14,
     lineHeight: 19,
-  },
-  dayHeading: {
-    fontSize: 20,
-    fontWeight: '700',
-    marginTop: 4,
   },
 });

@@ -10,9 +10,11 @@ const event = (overrides: Partial<Draft> = {}): Draft => ({
   date: '2026-12-11',
   startMinutes: 9 * 60,
   endMinutes: 10 * 60,
+  endDate: null,
   location: null,
   repeat: 'none',
   alertMinutes: null,
+  color: null,
   ...overrides,
 });
 
@@ -70,6 +72,93 @@ describe('schedule', () => {
     const again = toggleDone(done, '2026-12-11', '2026-12-11');
     expect(again.doneDates).toEqual([]);
     expect(dayOccurrences([again], '2026-12-11')[0].done).toBe(false);
+  });
+
+  it('fills every day of a colored span and stops after the last day', () => {
+    const item = createItem(
+      event({
+        kind: 'task',
+        title: 'vacation',
+        date: '2026-12-11',
+        endDate: '2026-12-13',
+        color: '#D3738B',
+        startMinutes: null,
+        endMinutes: null,
+      }),
+      'a',
+    );
+    expect(item.color).toBe('#d3738b');
+    expect(item.endDate).toBe('2026-12-13');
+    expect(dayOccurrences([item], '2026-12-11')).toHaveLength(1);
+    expect(dayOccurrences([item], '2026-12-12')).toHaveLength(1);
+    expect(dayOccurrences([item], '2026-12-13')).toHaveLength(1);
+    expect(dayOccurrences([item], '2026-12-14')).toHaveLength(0);
+  });
+
+  it('strikes one day of a span and leaves the other days open', () => {
+    const item = createItem(
+      event({
+        kind: 'task',
+        title: 'vacation',
+        date: '2026-12-11',
+        endDate: '2026-12-13',
+        color: '#d3738b',
+        startMinutes: null,
+        endMinutes: null,
+      }),
+      'a',
+    );
+    const done = toggleDone(item, '2026-12-12', '2026-12-12');
+    expect(done.date).toBe('2026-12-11');
+    expect(done.endDate).toBe('2026-12-13');
+    expect(dayOccurrences([done], '2026-12-12')[0].done).toBe(true);
+    expect(dayOccurrences([done], '2026-12-11')[0].done).toBe(false);
+    expect(todayAgenda([done], '2026-12-12').overdue).toEqual([]);
+  });
+
+  it('keeps a multi-day span on today instead of listing it as overdue', () => {
+    const item = createItem(
+      event({
+        kind: 'task',
+        title: 'vacation',
+        date: '2026-12-09',
+        endDate: '2026-12-12',
+        color: '#d3738b',
+        startMinutes: null,
+        endMinutes: null,
+      }),
+      'a',
+    );
+    const agenda = todayAgenda([item], '2026-12-11');
+    expect(agenda.overdue).toEqual([]);
+    expect(agenda.allday.map((row) => row.title)).toEqual(['vacation']);
+  });
+
+  it('keeps a saved color and drops a bad one', () => {
+    const items = sanitizeItems([
+      {
+        id: 'span',
+        kind: 'task',
+        title: 'walk',
+        date: '2026-12-11',
+        endDate: '2026-12-12',
+        color: '#7186DB',
+        repeat: 'none',
+        doneDates: [],
+      },
+      {
+        id: 'bad-color',
+        kind: 'task',
+        title: 'Nope',
+        date: '2026-12-11',
+        color: 'red',
+        repeat: 'none',
+        doneDates: [],
+      },
+    ]);
+    expect(items[0].color).toBe('#7186db');
+    expect(items[0].endDate).toBe('2026-12-12');
+    expect(items[1].color).toBeNull();
   });
 
   it('drops a corrupt record and keeps a valid one', () => {

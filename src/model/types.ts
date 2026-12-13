@@ -8,11 +8,13 @@ export type Draft = {
   kind: Kind;
   title: string;
   date: string;
+  endDate: string | null;
   startMinutes: number | null;
   endMinutes: number | null;
   location: string | null;
   repeat: Repeat;
   alertMinutes: number | null;
+  color: string | null;
 };
 
 export type Item = Draft & {
@@ -31,6 +33,7 @@ export type Occurrence = {
   location: string | null;
   repeat: Repeat;
   alertMinutes: number | null;
+  color: string | null;
   done: boolean;
 };
 

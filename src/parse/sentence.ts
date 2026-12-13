@@ -59,11 +59,13 @@ export function parseSentence(input: string, reference: Date): Draft {
     kind: 'task',
     title: '',
     date: today,
+    endDate: null,
     startMinutes: null,
     endMinutes: null,
     location: null,
     repeat: 'none',
     alertMinutes: null,
+    color: null,
   };
   if (!original) return empty;
 
@@ -142,11 +144,13 @@ export function parseSentence(input: string, reference: Date): Draft {
     kind,
     title: cleanTitle(working),
     date,
+    endDate: null,
     startMinutes,
     endMinutes,
     location: located.location,
     repeat: repeatPull.repeat,
     alertMinutes: alertMinutes.minutes,
+    color: null,
   };
 }
 

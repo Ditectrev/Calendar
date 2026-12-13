@@ -9,12 +9,12 @@ const OPTIONS: { id: ThemeChoice; label: string }[] = [
   { id: 'system', label: 'System' },
 ];
 
-export function ThemeSwitch() {
+export function ThemeSwitch({ onColor = false }: { onColor?: boolean }) {
   const { choice, setChoice, colors } = useTheme();
   return (
     <View
       accessibilityRole="radiogroup"
-      style={[styles.row, { backgroundColor: colors.chip }]}
+      style={[styles.row, { backgroundColor: onColor ? 'rgba(255,255,255,0.22)' : colors.chip }]}
     >
       {OPTIONS.map((option) => {
         const selected = choice === option.id;
@@ -26,9 +26,16 @@ export function ThemeSwitch() {
             accessibilityLabel={`${option.label} theme`}
             testID={`theme-${option.id}`}
             onPress={() => setChoice(option.id)}
-            style={[styles.option, selected && { backgroundColor: colors.card }]}
+            style={[styles.option, selected && { backgroundColor: onColor ? '#FFFFFF' : colors.card }]}
           >
-            <Text style={[styles.label, { color: selected ? colors.ink : colors.muted }]}>{option.label}</Text>
+            <Text
+              style={[
+                styles.label,
+                { color: onColor ? (selected ? '#1C1917' : '#FFFFFF') : selected ? colors.ink : colors.muted },
+              ]}
+            >
+              {option.label}
+            </Text>
           </Pressable>
         );
       })}

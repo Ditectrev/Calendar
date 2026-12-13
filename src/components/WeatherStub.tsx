@@ -1,34 +1,39 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { useTheme } from '@/theme/ThemeProvider';
-
 export function WeatherStub() {
-  const { colors } = useTheme();
   return (
-    <View accessibilityLabel="Weather is not connected" style={styles.wrap}>
-      <Text style={[styles.kicker, { color: colors.muted }]}>Weather</Text>
-      <Text style={[styles.mark, { color: colors.ink }]}>—</Text>
-      <Text style={[styles.note, { color: colors.faint }]}>Not connected</Text>
+    <View accessibilityLabel="Weather is not connected" style={styles.chip}>
+      <Text style={styles.kicker}>Weather</Text>
+      <Text style={styles.mark}>—</Text>
+      <Text style={styles.note}>Not connected</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: {
+  chip: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
     alignItems: 'flex-end',
-    minWidth: 96,
+    minWidth: 108,
   },
   kicker: {
+    color: '#5F584F',
     fontSize: 12,
-    fontWeight: '600',
-    letterSpacing: 0.3,
+    fontWeight: '700',
+    letterSpacing: 0.4,
   },
   mark: {
-    fontSize: 28,
-    lineHeight: 32,
-    fontWeight: '600',
+    color: '#1C1917',
+    fontSize: 26,
+    lineHeight: 30,
+    fontWeight: '700',
   },
   note: {
+    color: '#1C1917',
     fontSize: 12,
+    fontWeight: '600',
   },
 });

@@ -17,17 +17,25 @@ export function createItem(draft: Draft, id: string): Item {
     kind: draft.kind,
     title: draft.title.trim(),
     date,
+    endDate: cleanEnd(date, draft.endDate, repeat),
     startMinutes,
     endMinutes,
     location: draft.location?.trim() || null,
     repeat,
     alertMinutes: draft.alertMinutes,
+    color: cleanColor(draft.color),
     doneDates: [],
   };
 }
 
 export function toggleDone(item: Item, occurrenceDate: string, today: string): Item {
   if (item.kind !== 'task') return item;
+  if (isSpan(item)) {
+    const doneDates = item.doneDates.includes(occurrenceDate)
+      ? item.doneDates.filter((date) => date !== occurrenceDate)
+      : [...item.doneDates, occurrenceDate];
+    return { ...item, doneDates };
+  }
   if (item.doneDates.includes(occurrenceDate)) {
     const doneDates = item.doneDates.filter((date) => date !== occurrenceDate);
     const date = item.date > occurrenceDate ? occurrenceDate : item.date;
@@ -48,7 +56,7 @@ export function dayOccurrences(items: Item[], date: string): Occurrence[] {
   for (const item of items) {
     if (item.kind === 'task') {
       if (item.doneDates.includes(date)) found.push(occurrence(item, date, true));
-      else if (item.date === date) found.push(occurrence(item, date, false));
+      else if (taskOpenOn(item, date)) found.push(occurrence(item, date, false));
       continue;
     }
     if (eventOccurs(item, date)) found.push(occurrence(item, date, false));
@@ -62,7 +70,7 @@ export function todayAgenda(items: Item[], today: string): {
   timed: Occurrence[];
 } {
   const overdue = items
-    .filter((item) => item.kind === 'task' && item.date < today && !item.doneDates.includes(item.date))
+    .filter((item) => item.kind === 'task' && !isSpan(item) && item.date < today && !item.doneDates.includes(item.date))
     .map((item) => occurrence(item, item.date, false))
     .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
   const todayItems = dayOccurrences(items, today);
@@ -88,11 +96,13 @@ export function sanitizeItems(value: unknown): Item[] {
       kind: raw.kind,
       title: raw.title.trim(),
       date: raw.date,
+      endDate: typeof raw.endDate === 'string' && isISODate(raw.endDate) && raw.endDate >= raw.date ? raw.endDate : null,
       startMinutes: minutesOrNull(raw.startMinutes),
       endMinutes: minutesOrNull(raw.endMinutes),
       location: typeof raw.location === 'string' && raw.location.trim() ? raw.location.trim() : null,
       repeat: raw.repeat,
       alertMinutes: typeof raw.alertMinutes === 'number' && raw.alertMinutes > 0 ? raw.alertMinutes : null,
+      color: cleanColor(typeof raw.color === 'string' ? raw.color : null),
       doneDates: Array.isArray(raw.doneDates) ? raw.doneDates.filter((date) => typeof date === 'string' && isISODate(date)) : [],
     });
   }
@@ -107,6 +117,16 @@ function nextOpenDate(date: string, repeat: Exclude<Repeat, 'none'>, today: stri
     guard += 1;
   }
   return cursor;
+}
+
+function isSpan(item: Item): boolean {
+  return item.repeat === 'none' && item.endDate != null && item.endDate > item.date;
+}
+
+function taskOpenOn(item: Item, date: string): boolean {
+  if (item.repeat !== 'none') return item.date === date;
+  const end = item.endDate && item.endDate >= item.date ? item.endDate : item.date;
+  return date >= item.date && date <= end;
 }
 
 function eventOccurs(item: Item, date: string): boolean {
@@ -138,8 +158,19 @@ function occurrence(item: Item, date: string, done: boolean): Occurrence {
     location: item.location,
     repeat: item.repeat,
     alertMinutes: item.alertMinutes,
+    color: item.color,
     done,
   };
+}
+
+function cleanColor(value: string | null): string | null {
+  if (!value || !/^#[0-9a-fA-F]{6}$/.test(value)) return null;
+  return value.toLowerCase();
+}
+
+function cleanEnd(date: string, end: string | null, repeat: Repeat): string | null {
+  if (repeat !== 'none' || !end || !isISODate(end) || end < date) return null;
+  return end;
 }
 
 function sortOccurrences(items: Occurrence[]): Occurrence[] {
