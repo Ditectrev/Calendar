@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { SentenceMic } from '@/components/SentenceMic';
 import { useItems } from '@/data/ItemsProvider';
 import { addDays, formatLongDate, formatRange } from '@/model/dates';
 import { canSave, parseSentence } from '@/parse/sentence';
@@ -46,6 +47,11 @@ export function ComposerForm() {
     setSentence(text);
     const parsed = parseSentence(text, new Date());
     setDraft((prev) => applyParse(prev, parsed, touched.current));
+  };
+
+  const hearSentence = (text: string) => {
+    touched.current.clear();
+    changeSentence(text);
   };
 
   const patch = (partial: Partial<Draft>, fields: (keyof Draft)[]) => {
@@ -104,6 +110,7 @@ export function ComposerForm() {
           multiline
           style={[styles.sentence, { color: colors.ink, backgroundColor: colors.card, borderColor: colors.line }]}
         />
+        <SentenceMic sentence={sentence} onTranscript={hearSentence} />
         <Text style={[styles.note, { color: colors.faint }]}>Saved on this phone. No account.</Text>
 
         <Text style={[styles.label, { color: colors.muted }]}>Title</Text>
