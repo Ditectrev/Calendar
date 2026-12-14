@@ -14,12 +14,15 @@ The leaderboard on the site is mostly video, Azure, Lark, and Remotion. The shor
 - [expo-ui](https://www.skills.sh/expo/skills/expo-ui). Native controls, and the SwiftUI and Compose components the home-screen widgets are written in, on SDK 56 and later.
 - [expo-native-ui](https://www.skills.sh/expo/skills/expo-native-ui). In-app structure and semantic colors for day, week, month, and the composer.
 - [expo-design-system](https://www.skills.sh/expo/skills/expo-design-system). One light and dark token theme for those screens.
-- [mobile-theming](https://www.skills.sh/tmhsdigital/mobile-app-developer-tools/mobile-theming). The Expo light and dark switch, including system appearance.
-- [ui-taste](https://www.skills.sh/uizze/sh/ui-taste). Layout and hierarchy. The closest leaderboard skill to a cal.com-quality calendar.
-- [mobile-widgets](https://www.skills.sh/realhasanshoaib/mobile-skills/mobile-widgets). Both widgets: a snapshot, light and dark, and time zones.
 - [expo-data-fetching](https://www.skills.sh/expo/skills/expo-data-fetching). Offline behavior and request cancellation for the Google, Microsoft, and CalDAV client.
 
 ## Skipped
+
+These three overlap an official Expo skill and have almost no installs. Counts are from skills.sh on 14 December 2026.
+
+- [mobile-theming](https://www.skills.sh/tmhsdigital/mobile-app-developer-tools/mobile-theming). Overlaps expo-design-system, and it has 4 installs.
+- [ui-taste](https://www.skills.sh/uizze/sh/ui-taste). Overlaps expo-native-ui, and it has 3 installs.
+- [mobile-widgets](https://www.skills.sh/realhasanshoaib/mobile-skills/mobile-widgets). Overlaps expo-ui, and it has 8 installs.
 
 Nothing on the site is an Expo day, week, and month grid.
 
