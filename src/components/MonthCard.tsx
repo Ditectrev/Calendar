@@ -114,18 +114,17 @@ export function MonthCard({ cursor, today, items, onShift, onToday, onApply, onR
     setPopToken((value) => value + 1);
   };
 
-  const reset = () => {
+  const dismiss = () => {
     if (exitTimer.current) clearTimeout(exitTimer.current);
+    if (phase === 'colored') {
+      setAppliedId(null);
+      setExiting(true);
+      exitTimer.current = setTimeout(finishReset, 280);
+      return;
+    }
     if (appliedId) {
       onRemove(appliedId);
       setAppliedId(null);
-    }
-    if (phase === 'colored') {
-      setExiting(true);
-      setSweep('exit');
-      setSweepId((value) => value + 1);
-      exitTimer.current = setTimeout(finishReset, 1000 + COLUMN_DELAY * 6);
-      return;
     }
     finishReset();
   };
@@ -152,8 +151,14 @@ export function MonthCard({ cursor, today, items, onShift, onToday, onApply, onR
       </View>
       <View style={styles.body}>
         <View pointerEvents="none" style={styles.rings}>
-          <Binder />
-          <Binder />
+          <View style={styles.ringPair}>
+            <View style={styles.ring} />
+            <View style={styles.ring} />
+          </View>
+          <View style={styles.ringPair}>
+            <View style={styles.ring} />
+            <View style={styles.ring} />
+          </View>
         </View>
         <View style={styles.weekdays}>
           {WEEKDAYS.map((label) => (
@@ -198,7 +203,7 @@ export function MonthCard({ cursor, today, items, onShift, onToday, onApply, onR
                 onCustom={setCustom}
                 onPick={(chip) => apply(chip, chip.label)}
                 onCreate={() => apply({ id: 'new', label: 'new', color: NEW_TASK_COLOR }, custom || 'new')}
-                onReset={reset}
+                onDismiss={dismiss}
               />
             ) : null}
           </View>
@@ -206,12 +211,12 @@ export function MonthCard({ cursor, today, items, onShift, onToday, onApply, onR
       </View>
       <Text style={[styles.hint, { color: colors.faint }]}>
         {phase === 'colored'
-          ? 'Reset sends the color away.'
+          ? 'Done keeps this color.'
           : phase === 'picking'
-            ? 'Pick a color. Reset clears the range.'
+            ? 'Pick a color, then Done.'
             : anchor
               ? 'Tap the last day of the range.'
-              : 'Tap two days, then a color. Reset clears it.'}
+              : 'Tap two days, then a color.'}
       </Text>
     </View>
   );
@@ -265,15 +270,6 @@ const darkPaper: Paper = {
   hover: '#4A433C',
   wash: 'rgba(255,255,255,0.28)',
 };
-
-function Binder() {
-  return (
-    <View>
-      <View style={styles.clip} />
-      <View style={styles.clip} />
-    </View>
-  );
-}
 
 function DayCell({
   cell,
@@ -444,7 +440,7 @@ function ChipPanel({
   onCustom,
   onPick,
   onCreate,
-  onReset,
+  onDismiss,
 }: {
   picked: string | null;
   custom: string;
@@ -452,7 +448,7 @@ function ChipPanel({
   onCustom: (value: string) => void;
   onPick: (chip: TaskChip) => void;
   onCreate: () => void;
-  onReset: () => void;
+  onDismiss: () => void;
 }) {
   const [enter] = useState(() => new Animated.Value(0));
 
@@ -503,7 +499,7 @@ function ChipPanel({
             style={[styles.newInput, { color: inkOn(NEW_TASK_COLOR) }]}
           />
         </SlideChip>
-        <SlideChip index={5} color="#FFFFFF" width="100%" label="Reset" selected={false} onPress={onReset} reset />
+        <SlideChip index={5} color="#FFFFFF" width="100%" label="Done" selected={false} onPress={onDismiss} plain />
       </View>
     </Animated.View>
   );
@@ -516,7 +512,7 @@ function SlideChip({
   label,
   selected,
   onPress,
-  reset,
+  plain,
   children,
 }: {
   index: number;
@@ -525,7 +521,7 @@ function SlideChip({
   label: string;
   selected: boolean;
   onPress: () => void;
-  reset?: boolean;
+  plain?: boolean;
   children?: ReactNode;
 }) {
   const from = index % 2 === 0 ? -220 : -520;
@@ -559,11 +555,11 @@ function SlideChip({
     ]).start();
   }, [nudge, selected, tick]);
 
-  const ink = reset ? '#6B645C' : inkOn(color);
+  const ink = plain ? '#6B645C' : inkOn(color);
   const body = children ?? (
     <Animated.View style={[styles.chipLabel, { transform: [{ translateX: nudge }] }]}>
       <Animated.Text style={[styles.check, { color: ink, opacity: tick, transform: [{ scale: tick }] }]}>✓</Animated.Text>
-      <Text style={[styles.chipText, { color: ink }, reset && styles.resetText]}>{label}</Text>
+      <Text style={[styles.chipText, { color: ink }, plain && styles.plainText]}>{label}</Text>
     </Animated.View>
   );
 
@@ -574,11 +570,11 @@ function SlideChip({
       ) : (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={reset ? 'Reset' : label}
+          accessibilityLabel={label}
           accessibilityState={{ selected }}
-          testID={reset ? 'range-reset' : `chip-${label}`}
+          testID={plain ? 'range-action' : `chip-${label}`}
           onPress={onPress}
-          style={[styles.chip, { backgroundColor: color }, reset && styles.reset]}
+          style={[styles.chip, { backgroundColor: color }, plain && styles.plain]}
         >
           {body}
         </Pressable>
@@ -647,26 +643,27 @@ const styles = StyleSheet.create({
   },
   rings: {
     position: 'absolute',
-    left: 4,
-    right: 4,
-    top: -18,
+    left: 28,
+    right: 28,
+    top: -16,
     flexDirection: 'row',
     justifyContent: 'space-between',
     zIndex: 4,
   },
-  clip: {
+  ringPair: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  ring: {
     width: 8,
-    height: 16,
+    height: 32,
     borderRadius: 4,
     backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: 'rgba(28,25,23,0.18)',
-    marginBottom: 5,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.25,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.3,
     shadowRadius: 1,
-    elevation: 2,
+    elevation: 3,
   },
   body: {
     paddingHorizontal: 8,
@@ -755,15 +752,14 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
   },
-  reset: {
+  plain: {
     height: 48,
     minHeight: 48,
     paddingVertical: 0,
   },
-  resetText: {
-    textTransform: 'uppercase',
-    letterSpacing: 3,
-    fontSize: 13,
+  plainText: {
+    letterSpacing: 0.2,
+    fontSize: 16,
     fontWeight: '700',
   },
   plusHit: {

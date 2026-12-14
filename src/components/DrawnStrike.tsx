@@ -45,12 +45,12 @@ export function StrikeTitle({
   title,
   done,
   ink,
-  wash,
+  centered = false,
 }: {
   title: string;
   done: boolean;
   ink: string;
-  wash: string;
+  centered?: boolean;
 }) {
   const [line] = useState(() => new Animated.Value(done ? 1 : 0));
 
@@ -64,12 +64,11 @@ export function StrikeTitle({
   }, [done, line]);
 
   const width = line.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] });
-  const washOpacity = line.interpolate({ inputRange: [0, 1], outputRange: [0, 0.35] });
+  const fade = line.interpolate({ inputRange: [0, 1], outputRange: [1, 0.45] });
 
   return (
-    <View style={styles.titleWrap}>
-      <Text style={[styles.title, { color: ink }]}>{title}</Text>
-      <Animated.View pointerEvents="none" style={[styles.wash, { backgroundColor: wash, opacity: washOpacity }]} />
+    <View style={[styles.titleWrap, centered && styles.titleCentered]}>
+      <Animated.Text style={[styles.title, { color: ink, opacity: fade }]}>{title}</Animated.Text>
       <Animated.View pointerEvents="none" style={[styles.line, { width }, webGradient]} />
     </View>
   );
@@ -167,6 +166,9 @@ function CheckMark({ done }: { done: boolean }) {
   );
 }
 
+const TITLE_LINE = 24;
+const STRIKE_TOP = 12.7;
+
 const webGradient =
   Platform.OS === 'web'
     ? ({ backgroundImage: 'linear-gradient(90deg, #4facfe, #00f2fe)' } as const)
@@ -219,27 +221,22 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     justifyContent: 'center',
     maxWidth: '100%',
-    minHeight: 24,
+    minHeight: TITLE_LINE,
+  },
+  titleCentered: {
+    alignSelf: 'center',
   },
   title: {
     fontSize: 16,
-    lineHeight: 24,
+    lineHeight: TITLE_LINE,
     fontWeight: '600',
     letterSpacing: 0.4,
-  },
-  wash: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    zIndex: 1,
   },
   line: {
     position: 'absolute',
     left: 0,
-    top: '46%',
     height: 2,
+    top: STRIKE_TOP,
     zIndex: 2,
   },
 });

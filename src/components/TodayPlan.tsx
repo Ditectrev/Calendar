@@ -12,10 +12,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ArcCheck, StrikeTitle } from '@/components/DrawnStrike';
-import { ThemeSwitch } from '@/components/ThemeSwitch';
 import { useItems } from '@/data/ItemsProvider';
 import { inkOn } from '@/model/chips';
 import { formatLongDate, formatMinutes, formatMonthTitle, parseISO, todayISO } from '@/model/dates';
@@ -33,7 +31,6 @@ function taskKey(row: Occurrence): string {
 export function TodayPlan() {
   const { colors, resolved } = useTheme();
   const { items, warning, toggleDone } = useItems();
-  const insets = useSafeAreaInsets();
   const today = todayISO();
   const dark = resolved === 'dark';
   const [filter, setFilter] = useState<'open' | 'done'>('open');
@@ -42,15 +39,14 @@ export function TodayPlan() {
   const [boxWidth, setBoxWidth] = useState(280);
   const [shown, setShown] = useState<Occurrence | null>(null);
   const [sheetOn, setSheetOn] = useState(false);
-  const [pinned, setPinned] = useState<string | null>(null);
 
   const agenda = todayAgenda(items, today);
   const todayRows = dayOccurrences(items, today);
-  const openRows = [...agenda.overdue, ...todayRows.filter((row) => !row.done || pinned === taskKey(row))];
-  const doneRows = todayRows.filter((row) => row.done && pinned !== taskKey(row));
-  const plans = openRows.length + doneRows.length;
+  const openRows = [...agenda.overdue, ...todayRows];
+  const doneRows = todayRows.filter((row) => row.done);
+  const plans = openRows.length;
 
-  const [headerHeight] = useState(() => new Animated.Value(insets.top + 72));
+  const [headerHeight] = useState(() => new Animated.Value(72));
   const [shift] = useState(() => new Animated.Value(0));
   const [textFade] = useState(() => new Animated.Value(1));
   const [underline] = useState(() => new Animated.Value(0));
@@ -61,16 +57,16 @@ export function TodayPlan() {
 
   useFocusEffect(
     useCallback(() => {
-      headerHeight.setValue(insets.top + 72);
+      headerHeight.setValue(72);
       const grow = Animated.timing(headerHeight, {
-        toValue: insets.top + 236,
+        toValue: 236,
         duration: 300,
         easing: EASE,
         useNativeDriver: false,
       });
       grow.start();
       return () => grow.stop();
-    }, [headerHeight, insets.top]),
+    }, [headerHeight]),
   );
 
   const searching = focused || query.length > 0;
@@ -127,22 +123,15 @@ export function TodayPlan() {
   const weekday = formatLongDate(today).split(' ')[0];
   const month = formatMonthTitle(today).replace(/ \d+$/, '');
   const monthLabel = month.charAt(0).toUpperCase() + month.slice(1);
-  const wash = colors.bg;
-
   const finishTask = (row: Occurrence) => {
     const item = items.find((entry) => entry.id === row.itemId);
-    const completing = item ? !item.doneDates.includes(row.date) : !row.done;
     const date = item && row.date < today && item.doneDates.includes(today) ? today : row.date;
     toggleDone(row.itemId, date, today);
-    if (!completing) return;
-    const key = taskKey(row);
-    setPinned(key);
-    setTimeout(() => setPinned((current) => (current === key ? null : current)), 800);
   };
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.bg }]}>
-      <Animated.View style={[styles.header, gradient, { height: headerHeight, paddingTop: insets.top }]}>
+      <Animated.View style={[styles.header, gradient, { height: headerHeight }]}>
         <View style={styles.titleRow}>
           <Text style={styles.planTitle}>{"Today's Plan"}</Text>
           <View style={styles.filters}>
@@ -192,7 +181,6 @@ export function TodayPlan() {
             <Animated.Text style={[styles.placeholderText, { color: colors.muted, opacity: textFade }]}>Search</Animated.Text>
           </Animated.View>
         </View>
-        <ThemeSwitch onColor={false} />
         {warning ? <Text style={[styles.warning, { color: colors.event }]}>{warning}</Text> : null}
         <Animated.View style={{ opacity: listOpacity, transform: [{ translateX: listShift }] }}>
           {rows.length === 0 ? (
@@ -207,7 +195,6 @@ export function TodayPlan() {
                 last={index === rows.length - 1}
                 ink={colors.ink}
                 muted={colors.muted}
-                wash={wash}
                 stem={dark ? '#3A342E' : '#DBE0E8'}
                 onOpen={() => openSheet(row)}
                 onToggle={row.kind === 'task' ? () => finishTask(row) : undefined}
@@ -238,7 +225,6 @@ export function TodayPlan() {
           dark={dark}
           ink={colors.ink}
           muted={colors.muted}
-          wash={wash}
           onClose={closeSheet}
           onToggle={() => {
             const item = items.find((entry) => entry.id === shown.itemId);
@@ -256,7 +242,6 @@ function TimelineRow({
   last,
   ink,
   muted,
-  wash,
   stem,
   onOpen,
   onToggle,
@@ -265,7 +250,6 @@ function TimelineRow({
   last: boolean;
   ink: string;
   muted: string;
-  wash: string;
   stem: string;
   onOpen: () => void;
   onToggle?: () => void;
@@ -284,7 +268,7 @@ function TimelineRow({
         {last ? null : <View style={[styles.stem, { backgroundColor: stem }]} />}
       </View>
       <Pressable accessibilityRole="button" accessibilityLabel={row.title} onPress={onOpen} style={styles.info}>
-        <StrikeTitle title={row.title} done={row.kind === 'task' && row.done} ink={ink} wash={wash} />
+        <StrikeTitle title={row.title} done={row.kind === 'task' && row.done} ink={ink} />
         <View style={styles.meta}>
           <Text style={[styles.metaText, { color: muted }]}>{timeLabel(row)}</Text>
           <Text style={[styles.metaText, { color: muted }]}>{durationLabel(row)}</Text>
@@ -303,7 +287,6 @@ function EventSheet({
   dark,
   ink,
   muted,
-  wash,
   onClose,
   onToggle,
 }: {
@@ -314,7 +297,6 @@ function EventSheet({
   dark: boolean;
   ink: string;
   muted: string;
-  wash: string;
   onClose: () => void;
   onToggle: () => void;
 }) {
@@ -361,7 +343,7 @@ function EventSheet({
           {row.kind === 'task' ? (
             <ArcCheck done={done} onPress={onToggle} label={`${row.title}, ${done ? 'done' : 'not done'}`} />
           ) : null}
-          <StrikeTitle title={row.title} done={row.kind === 'task' && done} ink={ink} wash={wash} />
+          <StrikeTitle title={row.title} done={row.kind === 'task' && done} ink={ink} centered />
         </View>
         {row.location ? (
           <View style={styles.place}>
@@ -567,7 +549,7 @@ const styles = StyleSheet.create({
   },
   info: {
     flex: 1,
-    paddingTop: 4,
+    paddingTop: 10,
     gap: 4,
   },
   meta: {
