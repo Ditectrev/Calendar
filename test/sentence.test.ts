@@ -70,25 +70,6 @@ describe('parseSentence', () => {
     });
   });
 
-  it('parses a Portuguese clock that chrono would otherwise treat as a delay', () => {
-    expect(parseSentence('Ligar ao dentista hoje às 14h', ref)).toMatchObject({
-      kind: 'event',
-      title: 'Ligar ao dentista',
-      date: '2026-12-11',
-      startMinutes: 14 * 60,
-      endMinutes: 15 * 60,
-    });
-  });
-
-  it('parses a Portuguese task for tomorrow', () => {
-    expect(parseSentence('Comprar leite amanhã', ref)).toMatchObject({
-      kind: 'task',
-      title: 'Comprar leite',
-      date: '2026-12-12',
-      startMinutes: null,
-    });
-  });
-
   it('keeps an explicit end time', () => {
     expect(parseSentence('Lunch Friday 12:00-13:00', ref)).toMatchObject({
       kind: 'event',
@@ -113,25 +94,6 @@ describe('parseSentence', () => {
       kind: 'task',
       title: 'Pay rent',
       date: '2027-01-01',
-    });
-  });
-
-  it('splits a Portuguese place from the day', () => {
-    expect(parseSentence('Consulta no centro amanhã às 15h', ref)).toMatchObject({
-      kind: 'event',
-      title: 'Consulta',
-      date: '2026-12-12',
-      startMinutes: 15 * 60,
-      location: 'centro',
-    });
-  });
-
-  it('reads sexta as Friday and a 24-hour clock', () => {
-    expect(parseSentence('Reunião na sexta às 10h', ref)).toMatchObject({
-      kind: 'event',
-      title: 'Reunião',
-      date: '2026-12-11',
-      startMinutes: 10 * 60,
     });
   });
 

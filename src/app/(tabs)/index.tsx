@@ -14,7 +14,11 @@ export default function MonthScreen() {
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.bg }]}>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
         {warning ? <Text style={[styles.warning, { color: colors.event }]}>{warning}</Text> : null}
         <MonthCard
           cursor={cursor}

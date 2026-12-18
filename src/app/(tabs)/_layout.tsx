@@ -20,8 +20,8 @@ export default function TabLayout() {
             headerShown: false,
             lazy: false,
             tabBarShowLabel: false,
-            tabBarActiveTintColor: colors.ink,
-            tabBarInactiveTintColor: colors.ink,
+            tabBarActiveTintColor: colors.accent,
+            tabBarInactiveTintColor: colors.muted,
             tabBarStyle: {
               backgroundColor: colors.card,
               borderTopWidth: 0,
@@ -41,10 +41,8 @@ export default function TabLayout() {
             options={{
               title: 'Month',
               tabBarAccessibilityLabel: 'Month',
-              tabBarIcon: ({ color, focused }) => (
-                <View style={{ opacity: focused ? 1 : 0.6 }}>
-                  <CalendarTabIcon color={typeof color === 'string' ? color : colors.ink} />
-                </View>
+              tabBarIcon: ({ color }) => (
+                <CalendarTabIcon color={typeof color === 'string' ? color : colors.accent} />
               ),
             }}
           />
@@ -53,10 +51,8 @@ export default function TabLayout() {
             options={{
               title: 'Today',
               tabBarAccessibilityLabel: "Today's list",
-              tabBarIcon: ({ color, focused }) => (
-                <View style={{ opacity: focused ? 1 : 0.6 }}>
-                  <ListTabIcon color={typeof color === 'string' ? color : colors.ink} />
-                </View>
+              tabBarIcon: ({ color }) => (
+                <ListTabIcon color={typeof color === 'string' ? color : colors.accent} />
               ),
             }}
           />

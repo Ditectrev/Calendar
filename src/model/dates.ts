@@ -119,6 +119,17 @@ export function formatMonthTitle(value: string): string {
   return `${MONTHS[m - 1].toLowerCase()} ${y}`;
 }
 
+export function weekOf(value: string): string[] {
+  const lead = (weekday(value) + 6) % 7;
+  const start = addDays(value, -lead);
+  return Array.from({ length: 7 }, (_, index) => addDays(start, index));
+}
+
+export function formatPickerDate(value: string): string {
+  const { y, m, d } = parseISO(value);
+  return `${d} ${MONTHS[m - 1].slice(0, 3)} ${y}`;
+}
+
 export function formatDayMonth(value: string): string {
   const { m, d } = parseISO(value);
   return `${d} ${MONTHS[m - 1]}`;

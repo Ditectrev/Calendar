@@ -1,5 +1,5 @@
 import { alignToWeekday, daysBetween, isISODate, nextOccurrence, weekday } from '@/model/dates';
-import type { Draft, Item, Kind, Occurrence, Repeat } from '@/model/types';
+import { TASK_ICONS, type Draft, type Item, type Kind, type Occurrence, type Repeat, type TaskIcon } from '@/model/types';
 
 const KIND: Kind[] = ['event', 'task'];
 const REPEAT: Repeat[] = ['none', 'daily', 'weekly', 'weekdays', 'monthly'];
@@ -24,6 +24,7 @@ export function createItem(draft: Draft, id: string): Item {
     repeat,
     alertMinutes: draft.alertMinutes,
     color: cleanColor(draft.color),
+    icon: cleanIcon(draft.icon),
     doneDates: [],
   };
 }
@@ -103,6 +104,7 @@ export function sanitizeItems(value: unknown): Item[] {
       repeat: raw.repeat,
       alertMinutes: typeof raw.alertMinutes === 'number' && raw.alertMinutes > 0 ? raw.alertMinutes : null,
       color: cleanColor(typeof raw.color === 'string' ? raw.color : null),
+      icon: cleanIcon(raw.icon),
       doneDates: Array.isArray(raw.doneDates) ? raw.doneDates.filter((date) => typeof date === 'string' && isISODate(date)) : [],
     });
   }
@@ -159,8 +161,14 @@ function occurrence(item: Item, date: string, done: boolean): Occurrence {
     repeat: item.repeat,
     alertMinutes: item.alertMinutes,
     color: item.color,
+    icon: item.icon,
     done,
   };
+}
+
+function cleanIcon(value: unknown): TaskIcon | null {
+  if (typeof value !== 'string') return null;
+  return TASK_ICONS.find((icon) => icon === value) ?? null;
 }
 
 function cleanColor(value: string | null): string | null {

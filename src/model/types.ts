@@ -2,6 +2,10 @@ export type Kind = 'event' | 'task';
 
 export type Repeat = 'none' | 'daily' | 'weekly' | 'weekdays' | 'monthly';
 
+export const TASK_ICONS = ['sun', 'moon', 'bell', 'star', 'heart', 'book', 'walk', 'home'] as const;
+
+export type TaskIcon = (typeof TASK_ICONS)[number];
+
 export type ThemeChoice = 'light' | 'dark' | 'system';
 
 export type Draft = {
@@ -15,6 +19,7 @@ export type Draft = {
   repeat: Repeat;
   alertMinutes: number | null;
   color: string | null;
+  icon: TaskIcon | null;
 };
 
 export type Item = Draft & {
@@ -34,6 +39,7 @@ export type Occurrence = {
   repeat: Repeat;
   alertMinutes: number | null;
   color: string | null;
+  icon: TaskIcon | null;
   done: boolean;
 };
 

@@ -15,6 +15,7 @@ import { formatLongDate, formatMonthTitle, monthGrid, parseISO, type MonthCell }
 import { dayOccurrences } from '@/model/schedule';
 import type { Draft, Item } from '@/model/types';
 import { useTheme } from '@/theme/ThemeProvider';
+import type { Palette } from '@/theme/tokens';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const COLUMN_DELAY = 86;
@@ -37,7 +38,7 @@ type Props = {
 export function MonthCard({ cursor, today, items, onShift, onToday, onApply, onRemove }: Props) {
   const { colors, resolved } = useTheme();
   const dark = resolved === 'dark';
-  const paper = dark ? darkPaper : lightPaper;
+  const paper = paperFrom(colors, dark);
   const weeks = weeksOf(monthGrid(cursor));
   const dayNumber = parseISO(cursor).d;
 
@@ -104,6 +105,7 @@ export function MonthCard({ cursor, today, items, onShift, onToday, onApply, onR
       location: null,
       repeat: 'none',
       alertMinutes: null,
+      icon: null,
     });
     setAppliedId(id);
     setPicked(chip.id);
@@ -133,17 +135,17 @@ export function MonthCard({ cursor, today, items, onShift, onToday, onApply, onR
     <View style={[styles.card, { backgroundColor: paper.sheet }]}>
       <View style={[styles.header, { backgroundColor: paper.header }]}>
         <View style={styles.identity}>
-          <Text style={styles.dayNumber}>{dayNumber}</Text>
-          <Text style={styles.month}>{formatMonthTitle(cursor)}</Text>
+          <Text style={[styles.dayNumber, { color: colors.onHeader }]}>{dayNumber}</Text>
+          <Text style={[styles.month, { color: colors.onHeader }]}>{formatMonthTitle(cursor)}</Text>
           <View style={styles.nav}>
             <Pressable accessibilityLabel="Previous month" testID="prev-month" hitSlop={8} onPress={() => onShift(-1)}>
-              <Text style={styles.navMark}>‹</Text>
+              <Text style={[styles.navMark, { color: colors.onHeader }]}>‹</Text>
             </Pressable>
             <Pressable accessibilityLabel="Next month" testID="next-month" hitSlop={8} onPress={() => onShift(1)}>
-              <Text style={styles.navMark}>›</Text>
+              <Text style={[styles.navMark, { color: colors.onHeader }]}>›</Text>
             </Pressable>
             <Pressable accessibilityLabel="Jump to today" testID="jump-today" hitSlop={8} onPress={onToday}>
-              <Text style={styles.todayLink}>Today</Text>
+              <Text style={[styles.todayLink, { color: colors.onHeader }]}>Today</Text>
             </Pressable>
           </View>
         </View>
@@ -246,30 +248,23 @@ type Paper = {
   today: string;
   outside: string;
   hover: string;
+  hoverInk: string;
   wash: string;
 };
 
-const lightPaper: Paper = {
-  header: '#E66B6B',
-  sheet: '#FFFFFF',
-  weekday: '#C44747',
-  day: '#555555',
-  today: '#C44747',
-  outside: '#6F6962',
-  hover: '#76706A',
-  wash: 'rgba(0,0,0,0.55)',
-};
-
-const darkPaper: Paper = {
-  header: '#A33D3D',
-  sheet: '#1C1A17',
-  weekday: '#F0A090',
-  day: '#F4EFE8',
-  today: '#F0A090',
-  outside: '#8C847C',
-  hover: '#4A433C',
-  wash: 'rgba(255,255,255,0.28)',
-};
+function paperFrom(colors: Palette, dark: boolean): Paper {
+  return {
+    header: colors.header,
+    sheet: colors.card,
+    weekday: colors.accent,
+    day: colors.ink,
+    today: colors.accent,
+    outside: colors.faint,
+    hover: colors.primary,
+    hoverInk: colors.onPrimary,
+    wash: dark ? 'rgba(255,255,255,0.28)' : 'rgba(0,0,0,0.55)',
+  };
+}
 
 function DayCell({
   cell,
@@ -373,9 +368,11 @@ function DayCell({
     ? inkOn(saved)
     : sweepColor && !pending
       ? inkOn(sweepColor)
-      : washOn || hoverOn
+      : washOn
         ? '#FFFFFF'
-        : isToday
+        : hoverOn
+          ? paper.hoverInk
+          : isToday
           ? paper.today
           : cell.inMonth
             ? paper.day
@@ -426,7 +423,15 @@ function DayCell({
             ]}
           />
         ) : null}
-        <Animated.Text style={[styles.dayLabel, { color: ink, transform: [{ scale }] }]}>{parseISO(cell.date).d}</Animated.Text>
+        <Animated.Text
+          style={[
+            styles.dayLabel,
+            { color: ink, textDecorationLine: isToday ? 'underline' : 'none' },
+            { transform: [{ scale }] },
+          ]}
+        >
+          {parseISO(cell.date).d}
+        </Animated.Text>
         {busy && !filled ? <View style={[styles.tick, { backgroundColor: paper.today }]} /> : <View style={styles.tickSpacer} />}
       </Pressable>
     </Animated.View>

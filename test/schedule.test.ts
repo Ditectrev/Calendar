@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { monthGrid, shiftMonth } from '@/model/dates';
+import { monthGrid, shiftMonth, weekOf } from '@/model/dates';
 import { createItem, dayOccurrences, sanitizeItems, todayAgenda, toggleDone } from '@/model/schedule';
 import type { Draft } from '@/model/types';
 
@@ -15,6 +15,7 @@ const event = (overrides: Partial<Draft> = {}): Draft => ({
   repeat: 'none',
   alertMinutes: null,
   color: null,
+  icon: null,
   ...overrides,
 });
 
@@ -168,6 +169,27 @@ describe('schedule', () => {
     ]);
     expect(items).toHaveLength(1);
     expect(items[0].title).toBe('Buy milk');
+    expect(items[0].icon).toBeNull();
+  });
+
+  it('keeps a known task icon and drops anything else', () => {
+    const items = sanitizeItems([
+      { id: 'ok', kind: 'task', title: 'Rise', date: '2026-12-19', repeat: 'none', icon: 'sun', doneDates: [] },
+      { id: 'nope', kind: 'task', title: 'Nope', date: '2026-12-19', repeat: 'none', icon: 'paid', doneDates: [] },
+    ]);
+    expect(items.map((item) => item.icon)).toEqual(['sun', null]);
+  });
+
+  it('starts the week strip on Monday', () => {
+    expect(weekOf('2026-12-19')).toEqual([
+      '2026-12-14',
+      '2026-12-15',
+      '2026-12-16',
+      '2026-12-17',
+      '2026-12-18',
+      '2026-12-19',
+      '2026-12-20',
+    ]);
   });
 
   it('builds December 2026 from the Monday before the 1st', () => {

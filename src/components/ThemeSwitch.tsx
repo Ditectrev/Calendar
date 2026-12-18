@@ -26,12 +26,12 @@ export function ThemeSwitch({ onColor = false }: { onColor?: boolean }) {
             accessibilityLabel={`${option.label} theme`}
             testID={`theme-${option.id}`}
             onPress={() => setChoice(option.id)}
-            style={[styles.option, selected && { backgroundColor: onColor ? '#FFFFFF' : colors.card }]}
+            style={[styles.option, selected && { backgroundColor: colors.primary }]}
           >
             <Text
               style={[
                 styles.label,
-                { color: onColor ? (selected ? '#1C1917' : '#FFFFFF') : selected ? colors.ink : colors.muted },
+                { color: selected ? colors.onPrimary : colors.ink },
               ]}
             >
               {option.label}

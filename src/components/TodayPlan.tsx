@@ -1,5 +1,5 @@
-import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { router } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
 import {
   Animated,
   Easing,
@@ -14,15 +14,19 @@ import {
 } from 'react-native';
 
 import { ArcCheck, StrikeTitle } from '@/components/DrawnStrike';
+import { TaskMark } from '@/components/TaskMark';
+import { WeatherStub } from '@/components/WeatherStub';
 import { useItems } from '@/data/ItemsProvider';
-import { inkOn } from '@/model/chips';
-import { formatLongDate, formatMinutes, formatMonthTitle, parseISO, todayISO } from '@/model/dates';
+import { TASK_CHIPS, inkOn } from '@/model/chips';
+import { formatMinutes, formatMonthTitle, parseISO, todayISO } from '@/model/dates';
 import { dayOccurrences, todayAgenda } from '@/model/schedule';
 import type { Item, Occurrence } from '@/model/types';
 import { useTheme } from '@/theme/ThemeProvider';
 
 const EASE = Easing.inOut(Easing.ease);
-const RAIL = ['#4facfe', '#e66b6b', '#58b2a4', '#7186db'];
+const MARKER = 52;
+const ITEM_GAP = 28;
+const TASK_RING = 25;
 
 function taskKey(row: Occurrence): string {
   return `${row.itemId}:${row.date}`;
@@ -46,7 +50,6 @@ export function TodayPlan() {
   const doneRows = todayRows.filter((row) => row.done);
   const plans = openRows.length;
 
-  const [headerHeight] = useState(() => new Animated.Value(72));
   const [shift] = useState(() => new Animated.Value(0));
   const [textFade] = useState(() => new Animated.Value(1));
   const [underline] = useState(() => new Animated.Value(0));
@@ -54,20 +57,6 @@ export function TodayPlan() {
   const [listOpacity] = useState(() => new Animated.Value(1));
   const [sheet] = useState(() => new Animated.Value(0));
   const sheetGen = useRef(0);
-
-  useFocusEffect(
-    useCallback(() => {
-      headerHeight.setValue(72);
-      const grow = Animated.timing(headerHeight, {
-        toValue: 236,
-        duration: 300,
-        easing: EASE,
-        useNativeDriver: false,
-      });
-      grow.start();
-      return () => grow.stop();
-    }, [headerHeight]),
-  );
 
   const searching = focused || query.length > 0;
   useEffect(() => {
@@ -120,88 +109,99 @@ export function TodayPlan() {
   const rows = (filter === 'open' ? openRows : doneRows).filter((row) =>
     row.title.toLowerCase().includes(query.trim().toLowerCase()),
   );
-  const weekday = formatLongDate(today).split(' ')[0];
-  const month = formatMonthTitle(today).replace(/ \d+$/, '');
-  const monthLabel = month.charAt(0).toUpperCase() + month.slice(1);
   const finishTask = (row: Occurrence) => {
     const item = items.find((entry) => entry.id === row.itemId);
     const date = item && row.date < today && item.doneDates.includes(today) ? today : row.date;
     toggleDone(row.itemId, date, today);
   };
 
+  const swatches = [colors.primary, ...TASK_CHIPS.map((chip) => chip.color)];
+
   return (
     <View style={[styles.fill, { backgroundColor: colors.bg }]}>
-      <Animated.View style={[styles.header, gradient, { height: headerHeight }]}>
-        <View style={styles.titleRow}>
-          <Text style={styles.planTitle}>{"Today's Plan"}</Text>
-          <View style={styles.filters}>
-            <Pressable accessibilityRole="tab" accessibilityState={{ selected: filter === 'open' }} testID="filter-open" onPress={() => choose('open')}>
-              <Text style={[styles.filter, filter === 'open' && styles.filterOn]}>Open</Text>
-            </Pressable>
-            <Pressable accessibilityRole="tab" accessibilityState={{ selected: filter === 'done' }} testID="filter-done" onPress={() => choose('done')}>
-              <Text style={[styles.filter, filter === 'done' && styles.filterOn]}>Done</Text>
-            </Pressable>
-            <Animated.View
-              style={[
-                styles.underline,
-                { transform: [{ translateX: underline.interpolate({ inputRange: [0, 1], outputRange: [0, 52] }) }] },
-              ]}
-            />
-          </View>
-        </View>
-        <View style={styles.hero}>
-          <View style={styles.disc}>
-            <View style={styles.circle}>
-              <Text style={styles.weekday}>{weekday}</Text>
-              <Text style={styles.dayNum}>{parseISO(today).d}</Text>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={[styles.card, { backgroundColor: colors.card }]}>
+          <View style={[styles.header, { backgroundColor: colors.header }]}>
+            <View style={styles.identity}>
+              <Text style={[styles.dayNumber, { color: colors.onHeader }]}>{parseISO(today).d}</Text>
+              <Text style={[styles.month, { color: colors.onHeader }]}>{formatMonthTitle(today)}</Text>
+              <Text style={[styles.plans, { color: colors.onHeader }]}>
+                {plans} {plans === 1 ? 'plan' : 'plans'}
+              </Text>
             </View>
+            <WeatherStub />
           </View>
-          <View style={styles.heroCopy}>
-            <Text style={styles.count}>
-              {plans} {plans === 1 ? 'plan' : 'plans'}
-            </Text>
-            <Text style={styles.month}>{monthLabel}</Text>
-          </View>
-        </View>
-      </Animated.View>
-
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <View style={styles.search} onLayout={(event) => setBoxWidth(event.nativeEvent.layout.width)}>
-          <TextInput
-            value={query}
-            onChangeText={setQuery}
-            onFocus={() => setFocused(true)}
-            onBlur={() => setFocused(false)}
-            accessibilityLabel="Search today's events"
-            testID="today-search"
-            style={[styles.searchField, { color: colors.ink, backgroundColor: dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)' }]}
-          />
-          <Animated.View pointerEvents="none" style={[styles.placeholder, { transform: [{ translateX: shift }] }]}>
-            <Text style={[styles.searchIcon, { color: colors.muted }]}>⌕</Text>
-            <Animated.Text style={[styles.placeholderText, { color: colors.muted, opacity: textFade }]}>Search</Animated.Text>
-          </Animated.View>
-        </View>
-        {warning ? <Text style={[styles.warning, { color: colors.event }]}>{warning}</Text> : null}
-        <Animated.View style={{ opacity: listOpacity, transform: [{ translateX: listShift }] }}>
-          {rows.length === 0 ? (
-            <Text style={[styles.empty, { color: colors.muted }]}>
-              {filter === 'done' ? 'Nothing completed today.' : 'Nothing on today yet. Write one sentence to add it.'}
-            </Text>
-          ) : (
-            rows.map((row, index) => (
-              <TimelineRow
-                key={taskKey(row)}
-                row={row}
-                last={index === rows.length - 1}
-                ink={colors.ink}
-                muted={colors.muted}
-                stem={dark ? '#3A342E' : '#DBE0E8'}
-                onOpen={() => openSheet(row)}
-                onToggle={row.kind === 'task' ? () => finishTask(row) : undefined}
+          <View style={styles.body}>
+            <View pointerEvents="none" style={styles.rings}>
+              <View style={styles.ringPair}>
+                <View style={styles.ring} />
+                <View style={styles.ring} />
+              </View>
+              <View style={styles.ringPair}>
+                <View style={styles.ring} />
+                <View style={styles.ring} />
+              </View>
+            </View>
+            <View style={styles.filters}>
+              <Pressable accessibilityRole="tab" accessibilityState={{ selected: filter === 'open' }} testID="filter-open" onPress={() => choose('open')}>
+                <Text style={[styles.filter, { color: filter === 'open' ? colors.ink : colors.muted }]}>Open</Text>
+              </Pressable>
+              <Pressable accessibilityRole="tab" accessibilityState={{ selected: filter === 'done' }} testID="filter-done" onPress={() => choose('done')}>
+                <Text style={[styles.filter, { color: filter === 'done' ? colors.ink : colors.muted }]}>Done</Text>
+              </Pressable>
+              <Animated.View
+                style={[
+                  styles.underline,
+                  { backgroundColor: colors.accent },
+                  { transform: [{ translateX: underline.interpolate({ inputRange: [0, 1], outputRange: [0, 52] }) }] },
+                ]}
               />
-            ))
-          )}
-        </Animated.View>
+            </View>
+            <View style={styles.search} onLayout={(event) => setBoxWidth(event.nativeEvent.layout.width)}>
+              <TextInput
+                value={query}
+                onChangeText={setQuery}
+                onFocus={() => setFocused(true)}
+                onBlur={() => setFocused(false)}
+                accessibilityLabel="Search today's events"
+                testID="today-search"
+                style={[styles.searchField, { color: colors.ink, backgroundColor: dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)' }]}
+              />
+              <Animated.View pointerEvents="none" style={[styles.placeholder, { transform: [{ translateX: shift }] }]}>
+                <Text style={[styles.searchIcon, { color: colors.muted }]}>⌕</Text>
+                <Animated.Text style={[styles.placeholderText, { color: colors.muted, opacity: textFade }]}>Search</Animated.Text>
+              </Animated.View>
+            </View>
+            {warning ? <Text style={[styles.warning, { color: colors.event }]}>{warning}</Text> : null}
+            <Animated.View style={{ opacity: listOpacity, transform: [{ translateX: listShift }] }}>
+              {rows.length === 0 ? (
+                <Text style={[styles.empty, { color: colors.muted }]}>
+                  {filter === 'done' ? 'Nothing completed today.' : 'Nothing on today yet. Write one sentence to add it.'}
+                </Text>
+              ) : (
+                rows.map((row, index) => (
+                  <TimelineRow
+                    key={taskKey(row)}
+                    row={row}
+                    last={index === rows.length - 1}
+                    nextKind={rows[index + 1]?.kind}
+                    ink={colors.ink}
+                    muted={colors.muted}
+                    swatches={swatches}
+                    mark={colors.accent}
+                    stem={colors.line}
+                    onOpen={() => openSheet(row)}
+                    onToggle={row.kind === 'task' ? () => finishTask(row) : undefined}
+                  />
+                ))
+              )}
+            </Animated.View>
+          </View>
+        </View>
       </ScrollView>
 
       {sheetOn ? null : (
@@ -210,9 +210,9 @@ export function TodayPlan() {
           accessibilityLabel="New event or task"
           testID="add-button"
           onPress={() => router.push('/compose')}
-          style={[styles.fab, { backgroundColor: colors.button }]}
+          style={[styles.fab, { backgroundColor: colors.primary }]}
         >
-          <Text style={[styles.fabPlus, { color: colors.onButton }]}>+</Text>
+          <Text style={[styles.fabPlus, { color: colors.onPrimary }]}>+</Text>
         </Pressable>
       )}
 
@@ -225,6 +225,8 @@ export function TodayPlan() {
           dark={dark}
           ink={colors.ink}
           muted={colors.muted}
+          mark={colors.accent}
+          pinColor={colors.primary}
           onClose={closeSheet}
           onToggle={() => {
             const item = items.find((entry) => entry.id === shown.itemId);
@@ -237,44 +239,69 @@ export function TodayPlan() {
   );
 }
 
+function markerReach(kind: Occurrence['kind']) {
+  return kind === 'task' ? TASK_RING / 2 : MARKER / 2;
+}
+
 function TimelineRow({
   row,
   last,
+  nextKind,
   ink,
   muted,
   stem,
+  swatches,
+  mark,
   onOpen,
   onToggle,
 }: {
   row: Occurrence;
   last: boolean;
+  nextKind?: Occurrence['kind'];
   ink: string;
   muted: string;
   stem: string;
+  swatches: string[];
+  mark: string;
   onOpen: () => void;
   onToggle?: () => void;
 }) {
-  const iconColor = row.color ?? RAIL[row.title.length % RAIL.length];
+  const iconColor = row.color ?? swatches[row.title.length % swatches.length];
+  const stemBox = nextKind
+    ? {
+        top: MARKER / 2 + markerReach(row.kind),
+        bottom: -(ITEM_GAP + MARKER / 2 - markerReach(nextKind)),
+      }
+    : null;
   return (
     <View style={styles.item} testID={`timeline-${row.itemId}-${row.date}`}>
+      {stemBox ? <View style={[styles.stem, stemBox, { backgroundColor: stem }]} /> : null}
       <View style={styles.rail}>
-        {row.kind === 'task' ? (
-          <ArcCheck done={row.done} onPress={onToggle} label={`${row.title}, ${row.done ? 'done' : 'not done'}`} />
-        ) : (
-          <View style={[styles.bubble, { backgroundColor: iconColor }]}>
-            <Text style={[styles.bubbleText, { color: inkOn(iconColor) }]}>{row.title.slice(0, 1).toUpperCase()}</Text>
-          </View>
-        )}
-        {last ? null : <View style={[styles.stem, { backgroundColor: stem }]} />}
+        <View style={styles.marker}>
+          {row.kind === 'task' ? (
+            <ArcCheck done={row.done} color={iconColor} onPress={onToggle} label={`${row.title}, ${row.done ? 'done' : 'not done'}`} />
+          ) : (
+            <View style={[styles.bubble, { backgroundColor: iconColor }]}>
+              {row.icon ? (
+                <TaskMark name={row.icon} color={inkOn(iconColor)} size={22} />
+              ) : (
+                <Text style={[styles.bubbleText, { color: inkOn(iconColor) }]}>{row.title.slice(0, 1).toUpperCase()}</Text>
+              )}
+            </View>
+          )}
+        </View>
       </View>
       <Pressable accessibilityRole="button" accessibilityLabel={row.title} onPress={onOpen} style={styles.info}>
-        <StrikeTitle title={row.title} done={row.kind === 'task' && row.done} ink={ink} />
+        <View style={styles.titleLine}>
+          {row.kind === 'task' && row.icon ? <TaskMark name={row.icon} color={iconColor} size={16} /> : null}
+          <StrikeTitle title={row.title} done={row.kind === 'task' && row.done} ink={ink} mark={row.color ?? mark} />
+        </View>
         <View style={styles.meta}>
           <Text style={[styles.metaText, { color: muted }]}>{timeLabel(row)}</Text>
           <Text style={[styles.metaText, { color: muted }]}>{durationLabel(row)}</Text>
         </View>
       </Pressable>
-      <Text style={[styles.chevron, { color: muted }]}>›</Text>
+      {row.kind === 'task' ? null : <Text style={[styles.chevron, { color: muted }]}>›</Text>}
     </View>
   );
 }
@@ -287,6 +314,8 @@ function EventSheet({
   dark,
   ink,
   muted,
+  mark,
+  pinColor,
   onClose,
   onToggle,
 }: {
@@ -297,6 +326,8 @@ function EventSheet({
   dark: boolean;
   ink: string;
   muted: string;
+  mark: string;
+  pinColor: string;
   onClose: () => void;
   onToggle: () => void;
 }) {
@@ -341,15 +372,15 @@ function EventSheet({
         <Text style={[styles.sheetDuration, { color: muted }]}>{durationLabel(row)}</Text>
         <View style={styles.sheetTitle}>
           {row.kind === 'task' ? (
-            <ArcCheck done={done} onPress={onToggle} label={`${row.title}, ${done ? 'done' : 'not done'}`} />
+            <ArcCheck done={done} color={row.color ?? mark} onPress={onToggle} label={`${row.title}, ${done ? 'done' : 'not done'}`} />
           ) : null}
-          <StrikeTitle title={row.title} done={row.kind === 'task' && done} ink={ink} centered />
+          <StrikeTitle title={row.title} done={row.kind === 'task' && done} ink={ink} mark={mark} centered />
         </View>
         {row.location ? (
           <View style={styles.place}>
             <Animated.View style={[styles.pin, { transform: [{ scale }] }]}>
-              <View style={styles.pinHead} />
-              <View style={styles.pinPoint} />
+              <View style={[styles.pinHead, { backgroundColor: pinColor }]} />
+              <View style={[styles.pinPoint, { borderTopColor: pinColor }]} />
             </Animated.View>
             <Text style={[styles.placeText, { color: ink }]}>{row.location}</Text>
           </View>
@@ -378,49 +409,99 @@ function durationLabel(row: Occurrence): string {
   return `${hourLabel} ${rest} minutes`;
 }
 
-const gradient =
-  Platform.OS === 'web'
-    ? ({ backgroundImage: 'linear-gradient(to bottom right, #6666ff, #a64dff)' } as const)
-    : { backgroundColor: '#7A5CFF' };
-
 const blur: ViewStyle | null = Platform.OS === 'web' ? ({ backdropFilter: 'blur(20px)' } as unknown as ViewStyle) : null;
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
+  content: {
+    paddingHorizontal: 16,
+    paddingBottom: 108,
+  },
+  card: {
+    borderRadius: 16,
+    overflow: 'visible',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 1,
+    elevation: 3,
+  },
   header: {
-    overflow: 'hidden',
-    backgroundColor: '#6666FF',
-    paddingHorizontal: 20,
-    shadowColor: '#330066',
-    shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.28,
-    shadowRadius: 16,
-    elevation: 6,
-  },
-  titleRow: {
-    height: 56,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+    paddingTop: 28,
+    paddingBottom: 26,
+    paddingHorizontal: 22,
     flexDirection: 'row',
-    alignItems: 'center',
     justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    gap: 12,
   },
-  planTitle: {
+  identity: {
+    flex: 1,
+  },
+  dayNumber: {
+    color: '#FFFFFF',
+    fontSize: 84,
+    lineHeight: 84,
+    fontWeight: '900',
+    letterSpacing: -2,
+  },
+  month: {
+    color: '#FFFFFF',
+    fontSize: 28,
+    lineHeight: 32,
+    fontWeight: '500',
+    textTransform: 'lowercase',
+    marginTop: 2,
+  },
+  plans: {
     color: '#FFFFFF',
     fontSize: 18,
+    lineHeight: 22,
     fontWeight: '700',
+    marginTop: 8,
+  },
+  body: {
+    paddingHorizontal: 16,
+    paddingTop: 28,
+    paddingBottom: 16,
+    gap: 16,
+  },
+  rings: {
+    position: 'absolute',
+    left: 28,
+    right: 28,
+    top: -16,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    zIndex: 4,
+  },
+  ringPair: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  ring: {
+    width: 8,
+    height: 32,
+    borderRadius: 4,
+    backgroundColor: '#FFFFFF',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.3,
+    shadowRadius: 1,
+    elevation: 3,
   },
   filters: {
     flexDirection: 'row',
     gap: 16,
     position: 'relative',
     paddingBottom: 8,
+    alignSelf: 'flex-end',
   },
   filter: {
-    color: 'rgba(255,255,255,0.72)',
     fontSize: 15,
     fontWeight: '600',
-  },
-  filterOn: {
-    color: '#FFFFFF',
   },
   underline: {
     position: 'absolute',
@@ -429,59 +510,6 @@ const styles = StyleSheet.create({
     width: 36,
     height: 3,
     borderRadius: 2,
-    backgroundColor: '#FFFFFF',
-  },
-  hero: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 18,
-    paddingTop: 18,
-  },
-  disc: {
-    width: 112,
-    height: 112,
-    borderRadius: 56,
-    backgroundColor: 'rgba(255,255,255,0.16)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  circle: {
-    width: 78,
-    height: 78,
-    borderRadius: 39,
-    backgroundColor: 'rgba(255,255,255,0.28)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  weekday: {
-    color: 'rgba(255,255,255,0.86)',
-    fontSize: 12,
-    fontWeight: '600',
-  },
-  dayNum: {
-    color: '#FFFFFF',
-    fontSize: 32,
-    lineHeight: 36,
-    fontWeight: '300',
-  },
-  heroCopy: {
-    gap: 4,
-  },
-  count: {
-    color: 'rgba(255,255,255,0.88)',
-    fontSize: 15,
-    fontWeight: '600',
-  },
-  month: {
-    color: '#FFFFFF',
-    fontSize: 28,
-    fontWeight: '600',
-  },
-  content: {
-    paddingHorizontal: 20,
-    paddingTop: 18,
-    paddingBottom: 108,
-    gap: 16,
   },
   search: {
     height: 46,
@@ -521,19 +549,27 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   item: {
+    position: 'relative',
     flexDirection: 'row',
     alignItems: 'flex-start',
-    marginBottom: 28,
+    marginBottom: ITEM_GAP,
     gap: 8,
   },
   rail: {
-    width: 52,
+    width: MARKER,
     alignItems: 'center',
   },
+  marker: {
+    width: MARKER,
+    height: MARKER,
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 1,
+  },
   bubble: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
+    width: MARKER,
+    height: MARKER,
+    borderRadius: MARKER / 2,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -542,15 +578,19 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   stem: {
+    position: 'absolute',
+    left: (MARKER - 2) / 2,
     width: 2,
-    flexGrow: 1,
-    minHeight: 28,
-    marginTop: 4,
   },
   info: {
     flex: 1,
     paddingTop: 10,
     gap: 4,
+  },
+  titleLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   meta: {
     flexDirection: 'row',
@@ -657,7 +697,6 @@ const styles = StyleSheet.create({
     width: 16,
     height: 16,
     borderRadius: 8,
-    backgroundColor: '#E66B6B',
   },
   pinPoint: {
     width: 0,
@@ -667,7 +706,6 @@ const styles = StyleSheet.create({
     borderTopWidth: 8,
     borderLeftColor: 'transparent',
     borderRightColor: 'transparent',
-    borderTopColor: '#E66B6B',
     marginTop: -4,
   },
   placeText: {

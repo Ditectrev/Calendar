@@ -4,20 +4,7 @@ import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useTheme } from '@/theme/ThemeProvider';
 
-type SpeechLang = 'en-US' | 'pt-PT';
-
-const LANGS: { id: SpeechLang; label: string; testID: string }[] = [
-  { id: 'en-US', label: 'English', testID: 'speech-lang-en' },
-  { id: 'pt-PT', label: 'Português', testID: 'speech-lang-pt' },
-];
-
-function deviceSpeechLang(): SpeechLang {
-  const tag =
-    Platform.OS === 'web' && typeof navigator !== 'undefined'
-      ? navigator.language
-      : Intl.DateTimeFormat().resolvedOptions().locale;
-  return tag.toLowerCase().startsWith('pt') ? 'pt-PT' : 'en-US';
-}
+const SPEECH_LANG = 'en-US';
 
 export function SentenceMic({
   sentence,
@@ -40,7 +27,6 @@ export function SentenceMic({
     }
   });
   const [listening, setListening] = useState(false);
-  const [lang, setLang] = useState<SpeechLang>(deviceSpeechLang);
   const [note, setNote] = useState<string | null>(null);
 
   useEffect(() => {
@@ -107,16 +93,11 @@ export function SentenceMic({
       }
     }
     ExpoSpeechRecognitionModule.start({
-      lang,
+      lang: SPEECH_LANG,
       interimResults: true,
       continuous: false,
       maxAlternatives: 1,
     });
-  };
-
-  const pickLang = (next: SpeechLang) => {
-    setLang(next);
-    if (listening) ExpoSpeechRecognitionModule.stop();
   };
 
   const status = listening ? 'Listening. The words land in the sentence so you can edit them.' : note;
@@ -132,43 +113,26 @@ export function SentenceMic({
           onPress={() => {
             void toggle();
           }}
-          style={[styles.mic, { backgroundColor: listening ? colors.coral : colors.button }]}
+          style={[
+            styles.mic,
+            {
+              backgroundColor: listening ? colors.onPrimary : colors.primary,
+              borderWidth: 2,
+              borderColor: colors.primary,
+            },
+          ]}
         >
-          <Text style={[styles.micLabel, { color: listening ? colors.onCoral : colors.onButton }]}>
+          <Text style={[styles.micLabel, { color: listening ? colors.primary : colors.onPrimary }]}>
             {listening ? 'Stop' : 'Speak'}
           </Text>
         </Pressable>
-        <View accessibilityRole="radiogroup" style={styles.langs}>
-          {LANGS.map((option) => {
-            const selected = lang === option.id;
-            return (
-              <Pressable
-                key={option.id}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: selected, selected }}
-                accessibilityLabel={`${option.label} speech`}
-                testID={option.testID}
-                onPress={() => pickLang(option.id)}
-                style={[
-                  styles.lang,
-                  {
-                    backgroundColor: selected ? colors.card : colors.chip,
-                    borderColor: selected ? colors.ink : 'transparent',
-                  },
-                ]}
-              >
-                <Text style={{ color: colors.ink, fontWeight: '600', fontSize: 14 }}>{option.label}</Text>
-              </Pressable>
-            );
-          })}
-        </View>
       </View>
       {status ? (
         <Text testID="speech-status" style={[styles.status, { color: colors.muted }]}>
           {status}
         </Text>
       ) : (
-        <Text style={[styles.status, { color: colors.faint }]}>English or Portuguese. Edit the sentence before you save.</Text>
+        <Text style={[styles.status, { color: colors.faint }]}>English. Edit the sentence before you save.</Text>
       )}
     </View>
   );
@@ -193,19 +157,6 @@ const styles = StyleSheet.create({
   micLabel: {
     fontSize: 15,
     fontWeight: '700',
-  },
-  langs: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  lang: {
-    minHeight: 36,
-    paddingHorizontal: 12,
-    borderRadius: 999,
-    borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   status: {
     fontSize: 13,

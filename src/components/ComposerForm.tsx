@@ -13,10 +13,13 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SentenceMic } from '@/components/SentenceMic';
+import { TaskMark } from '@/components/TaskMark';
+import { WhenFields } from '@/components/WhenFields';
 import { useItems } from '@/data/ItemsProvider';
-import { addDays, formatLongDate, formatRange } from '@/model/dates';
+import { TASK_COLORS } from '@/model/marks';
 import { canSave, parseSentence } from '@/parse/sentence';
-import type { Draft, Kind, Repeat } from '@/model/types';
+import { TASK_ICONS, type Draft, type Kind, type Repeat } from '@/model/types';
+import { inkOn } from '@/model/chips';
 import { useTheme } from '@/theme/ThemeProvider';
 
 const REPEATS: { id: Repeat; label: string }[] = [
@@ -59,15 +62,18 @@ export function ComposerForm() {
     setDraft((prev) => ({ ...prev, ...partial }));
   };
 
-  const shiftTime = (delta: number) => {
-    setDraft((prev) => {
-      const start = prev.startMinutes == null ? 9 * 60 : clampMinute(prev.startMinutes + delta);
-      const span = prev.endMinutes != null && prev.startMinutes != null ? prev.endMinutes - prev.startMinutes : 60;
-      const end = prev.kind === 'task' ? null : clampMinute(start + (span > 0 ? span : 60));
-      return { ...prev, startMinutes: start, endMinutes: end };
-    });
-    touched.current.add('startMinutes');
-    touched.current.add('endMinutes');
+  const setStart = (startMinutes: number | null) => {
+    if (startMinutes == null) {
+      patch({ startMinutes: null, endMinutes: null }, ['startMinutes', 'endMinutes']);
+      return;
+    }
+    const end =
+      draft.kind === 'event'
+        ? draft.endMinutes != null && draft.endMinutes > startMinutes
+          ? draft.endMinutes
+          : Math.min(1439, startMinutes + 60)
+        : null;
+    patch({ startMinutes, endMinutes: end }, ['startMinutes', 'endMinutes']);
   };
 
   const discard = () => {
@@ -127,32 +133,52 @@ export function ComposerForm() {
           <Chip label="Event" selected={draft.kind === 'event'} onPress={() => patch(kindPatch(draft, 'event'), ['kind', 'endMinutes'])} />
           <Chip label="Task" selected={draft.kind === 'task'} onPress={() => patch(kindPatch(draft, 'task'), ['kind', 'endMinutes'])} />
         </View>
-        <View style={styles.dateRow}>
-          <Pressable accessibilityLabel="Previous day" onPress={() => patch({ date: addDays(draft.date, -1) }, ['date'])} style={styles.step}>
-            <Text style={[styles.stepMark, { color: colors.ink }]}>‹</Text>
-          </Pressable>
-          <Text style={[styles.dateLabel, { color: colors.ink }]}>{formatLongDate(draft.date)}</Text>
-          <Pressable accessibilityLabel="Next day" onPress={() => patch({ date: addDays(draft.date, 1) }, ['date'])} style={styles.step}>
-            <Text style={[styles.stepMark, { color: colors.ink }]}>›</Text>
-          </Pressable>
+        <WhenFields
+          date={draft.date}
+          kind={draft.kind}
+          startMinutes={draft.startMinutes}
+          endMinutes={draft.endMinutes}
+          onDate={(date) => patch({ date }, ['date'])}
+          onStart={setStart}
+          onEnd={(endMinutes) => patch({ endMinutes }, ['endMinutes'])}
+        />
+
+        <Text style={[styles.label, { color: colors.muted }]}>Icon</Text>
+        <View style={styles.swatches}>
+          {TASK_ICONS.map((icon) => {
+            const selected = draft.icon === icon;
+            const fill = draft.color ?? colors.primary;
+            return (
+              <Pressable
+                key={icon}
+                accessibilityRole="button"
+                accessibilityLabel={`${icon} icon`}
+                accessibilityState={{ selected }}
+                onPress={() => patch({ icon: selected ? null : icon }, ['icon'])}
+                style={[styles.iconHit, { backgroundColor: selected ? fill : colors.chip, borderColor: selected ? fill : colors.line }]}
+              >
+                <TaskMark name={icon} color={selected ? inkOn(fill) : colors.ink} />
+              </Pressable>
+            );
+          })}
         </View>
-        <View style={styles.dateRow}>
-          <Text testID="time-label" style={[styles.timeLabel, { color: colors.ink }]}>
-            {formatRange(draft.startMinutes, draft.kind === 'event' ? draft.endMinutes : null)}
-          </Text>
-          <Pressable accessibilityLabel="Earlier" onPress={() => shiftTime(-30)} style={styles.stepWide}>
-            <Text style={{ color: colors.ink, fontWeight: '600' }}>Earlier</Text>
-          </Pressable>
-          <Pressable accessibilityLabel="Later" onPress={() => shiftTime(30)} style={styles.stepWide}>
-            <Text style={{ color: colors.ink, fontWeight: '600' }}>Later</Text>
-          </Pressable>
-          <Pressable
-            accessibilityLabel="No time"
-            onPress={() => patch({ startMinutes: null, endMinutes: null }, ['startMinutes', 'endMinutes'])}
-            style={styles.stepWide}
-          >
-            <Text style={{ color: colors.muted, fontWeight: '600' }}>No time</Text>
-          </Pressable>
+
+        <Text style={[styles.label, { color: colors.muted }]}>Color</Text>
+        <View style={styles.swatches}>
+          {TASK_COLORS.map((color) => {
+            const value = color.toLowerCase();
+            const selected = draft.color === value;
+            return (
+              <Pressable
+                key={color}
+                accessibilityRole="button"
+                accessibilityLabel={`Color ${color}`}
+                accessibilityState={{ selected }}
+                onPress={() => patch({ color: selected ? null : value }, ['color'])}
+                style={[styles.colorHit, { backgroundColor: color, borderColor: selected ? colors.ink : 'transparent' }]}
+              />
+            );
+          })}
         </View>
 
         <Text style={[styles.label, { color: colors.muted }]}>Where</Text>
@@ -191,9 +217,9 @@ export function ComposerForm() {
           testID="save-button"
           disabled={!canSave(draft)}
           onPress={save}
-          style={[styles.save, { backgroundColor: colors.button, opacity: canSave(draft) ? 1 : 0.4 }]}
+          style={[styles.save, { backgroundColor: canSave(draft) ? colors.primary : colors.chip }]}
         >
-          <Text style={[styles.saveText, { color: colors.onButton }]}>Save</Text>
+          <Text style={[styles.saveText, { color: canSave(draft) ? colors.onPrimary : colors.muted }]}>Save</Text>
         </Pressable>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -207,9 +233,16 @@ function Chip({ label, selected, onPress }: { label: string; selected: boolean; 
       accessibilityRole="button"
       accessibilityState={{ selected }}
       onPress={onPress}
-      style={[styles.chip, { backgroundColor: selected ? colors.button : colors.chip }]}
+      style={[
+        styles.chip,
+        {
+          backgroundColor: selected ? colors.primary : colors.chip,
+          borderWidth: 2,
+          borderColor: selected ? colors.primary : colors.line,
+        },
+      ]}
     >
-      <Text style={{ color: selected ? colors.onButton : colors.ink, fontWeight: '600', fontSize: 14 }}>{label}</Text>
+      <Text style={{ color: selected ? colors.onPrimary : colors.ink, fontWeight: '600', fontSize: 14 }}>{label}</Text>
     </Pressable>
   );
 }
@@ -227,12 +260,6 @@ function kindPatch(draft: Draft, kind: Kind): Partial<Draft> {
   if (kind === 'task') return { kind, endMinutes: null };
   const end = draft.startMinutes == null ? null : draft.endMinutes ?? Math.min(1439, draft.startMinutes + 60);
   return { kind, endMinutes: end };
-}
-
-function clampMinute(value: number): number {
-  if (value < 0) return 0;
-  if (value > 1439) return 1439;
-  return value;
 }
 
 const styles = StyleSheet.create({
@@ -291,45 +318,31 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: 8,
   },
+  swatches: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+  },
+  iconHit: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  colorHit: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    borderWidth: 3,
+  },
   chip: {
     borderRadius: 999,
     paddingHorizontal: 12,
     paddingVertical: 8,
     minHeight: 36,
     justifyContent: 'center',
-  },
-  dateRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    flexWrap: 'wrap',
-  },
-  dateLabel: {
-    flex: 1,
-    textAlign: 'center',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  timeLabel: {
-    fontSize: 16,
-    fontWeight: '600',
-    fontVariant: ['tabular-nums'],
-    minWidth: 108,
-  },
-  step: {
-    minWidth: 44,
-    minHeight: 44,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  stepMark: {
-    fontSize: 28,
-    lineHeight: 30,
-  },
-  stepWide: {
-    minHeight: 36,
-    justifyContent: 'center',
-    paddingHorizontal: 4,
   },
   save: {
     marginTop: 16,
