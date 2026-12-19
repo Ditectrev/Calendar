@@ -1,6 +1,6 @@
 # Daily Plan and three calendar apps
 
-Written 19 December 2026 from the Todoist, Fantastical, and Structured comparisons of 18 December 2026. Daily Plan is the local phone calendar. This note says what it already has, which of those three apps' calendar features it could still add, and what to leave out.
+Written 19 December 2026 from the Todoist, Fantastical, and Structured comparisons of 18 December 2026. Competitor paid gates were checked again on 19 December 2026 on Todoist's pricing and plans pages, Flexibits' pricing table, and Structured's free-versus-Pro help. Daily Plan is the local phone calendar. This note says what it already has, which of those three apps' calendar features it could still add, what to leave out, and which later features could sit in a future paid tier.
 
 Todoist, Fantastical, and Structured were checked on their own sites on 18 December 2026. Fantastical's phone app is iPhone and iPad; Android phones are listed for 2027. Structured is on both phones. Structured's week view is iPhone and web only. Daily Plan ships iPhone and Android together, so a feature that one of those apps keeps on one phone still belongs on both phones here.
 
@@ -51,3 +51,26 @@ Each line names the app that has the feature, then whether it belongs in the fir
 - **Todoist projects, boards, teams, and karma.** Those are the task manager. Daily Plan stays a calendar.
 - **Fantastical booking pages.** Openings and Proposals let someone else book a slot. Daily Plan does not become a booking page.
 - **Structured inbox and Replan.** The inbox holds tasks with no day. Replan walks unfinished past tasks. Replan is also absent on Android. Daily Plan keeps unfinished work on today until it is done.
+
+## What could be in a future paid tier
+
+This paid list is a later plan. Pricing and a paid tier come later, after the app has users. This note does not set a price or a paid plan. Charging waits until the app has users.
+
+The first phone release stays free: iPhone and Android, the same views and the same create path, events kept on the phone, and no account required. The month, the today list, sentence create, voice into that sentence, light, dark, and system, and events on the phone stay free.
+
+A competitor charging for a feature does not move a first-release Daily Plan feature onto the paid list. Todoist Pro charges for task duration, the calendar layout, and time-blocking. Fantastical Premium charges for the join button, templates, and custom event colors. Structured Pro charges for recurring tasks. Those stay free here when they belong to the first phone release, or when Daily Plan already has them.
+
+Each paid candidate below names the competitor that charges for the same kind of feature, and whether Daily Plan already has it or could have it.
+
+- **More than one calendar set.** Fantastical's free plan includes one calendar set. Unlimited sets, syncing those sets, and switching a set by time or place are Premium. Daily Plan could have calendar sets. One set can stay free. Extra sets are the paid candidate.
+- **A time-zone card.** Fantastical puts favorite time zones on Premium. Daily Plan could have a time-zone card.
+- **Travel time and a leave-now alert.** Fantastical puts travel time and time-to-leave notifications on Premium. Daily Plan could have both.
+- **A longer weather forecast.** Fantastical's free plan shows a 3-day forecast. Premium shows 10 days. Daily Plan already has a labeled weather stub, not a forecast. A short forecast could stay free. A longer forecast is the paid candidate.
+- **Invites past one person.** Fantastical's free plan allows one invitee per event. Unlimited invitees are Premium. Daily Plan could have invites. One invitee can stay free. More invitees are the paid candidate.
+- **Custom reminders.** Todoist's free plan gives an automatic reminder when a task has a date and time. Custom reminders, including a chosen lead time, a place, or a repeating reminder, are Pro. Structured's free plan includes notifications and alerts. Custom notifications are Pro. Fantastical's free plan includes notifications. Urgent alarms are Premium. Daily Plan already saves an alert lead and does not notify yet. An ordinary reminder stays free. Extra reminders, a reminder at a place, and an urgent alarm are the paid candidates.
+- **Richer repeats.** Structured Pro charges for recurring tasks. Todoist's free plan includes recurring dates, so Todoist does not charge for this kind of repeat. Fantastical's pricing table does not name a separate repeat gate, so that gate is unclear. Daily Plan already stores a daily, weekly, weekday, or monthly repeat. Those ordinary repeats stay free. Richer rules, such as every other Friday or the last Friday of the month, are the paid candidate.
+- **A photo of a paper plan.** Structured AI is Pro, on iPhone and Android. Daily Plan could have a photo of a paper plan turned into events.
+
+These later items stay off the paid list, because the competitor that has them does not charge for them. Copy a day is free on Structured for iPhone. An energy total is free on Structured for iPhone and Android. Fantastical's free plan includes a map on an event that has a place.
+
+Todoist's pricing table does not list widgets as a paid row. Todoist's widget help describes a today list widget and does not say it needs Pro. The paid gate for a Todoist today widget is unclear. Daily Plan's today widget stays with the free first phone release either way.
