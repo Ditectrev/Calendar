@@ -16,8 +16,10 @@ The Mac app and the Windows app are a desktop shell.
 
 The browser extension is for Chrome, Firefox, and Edge.
 
+Apple Watch comes later as a separate Swift app, not the Expo project. It shows a short today list. Changes still need the iPhone nearby.
+
 ## Not their own apps
 
 Linux does not get its own app. People on Linux use the web app.
 
-There is no Safari extension. Daily Plan will not ship its own app for Gmail, Outlook, Apple Watch, or Wear OS.
+There is no Safari extension. Daily Plan will not ship its own app for Gmail, Outlook, or Wear OS.
