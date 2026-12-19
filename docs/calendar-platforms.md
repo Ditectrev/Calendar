@@ -2,7 +2,7 @@
 
 Written 18 December 2026, updated 19 December 2026. This note says where Daily Plan ships, how each place is distributed, what Expo covers, and what else the Expo codebase needs.
 
-Expo builds apps for iPhone, iPad, Android, and the web. It does not build a Mac app, a Windows app, a browser extension, an Apple Watch app, or a Wear OS app.
+Expo builds apps for iPhone, iPad, Android, and the web. It does not build a Mac app, a Windows app, a Linux app, a browser extension, an Apple Watch app, a Wear OS app, a Gmail add-on, or an Outlook add-in.
 
 ## First release
 
@@ -18,7 +18,7 @@ iPad uses the same App Store app. Expo already marks the iOS app as supporting t
 
 ## Later
 
-Later releases stay on the Expo project, except Apple Watch and Wear OS.
+Later releases use the Expo web export where they can. Apple Watch, Wear OS, the Gmail add-on, and the Outlook add-in are separate from the Expo app.
 
 ### Desktop web
 
@@ -28,9 +28,17 @@ The web app is distributed as a website. It is for desktop browsers only: Chrome
 
 The Mac app and the Windows app are distributed as a desktop shell. Expo does not build a Mac app or a Windows app. Expo does build the web export. The desktop shell is not chosen yet. Electron and Tauri are the two ways. Each opens the Expo web export in a Mac or Windows window.
 
+### Linux
+
+A Linux app is possible later. It is distributed as a Linux download. Expo does not build a Linux app. Expo does build the web export. The extra piece is the same desktop shell as Mac and Windows. Electron and Tauri are the two ways, and that choice is still undecided. Each opens the Expo web export in a Linux window.
+
 ### Browser extension
 
 The browser extension is distributed for Chrome, Firefox, and Edge, through each browser's extension store. Expo builds the web export. Expo does not build a browser extension. The extra piece is an extension package for each of those three browsers.
+
+### Safari extension
+
+A Safari extension is possible later. It is distributed through the Safari extension store. Expo builds the web export. Expo does not build a Safari extension. The extra piece is a Safari extension package that wraps that export.
 
 ### Apple Watch
 
@@ -40,12 +48,10 @@ Apple Watch comes later as a separate Swift app, not the Expo project. It is dis
 
 Wear OS comes later as a separate watch app, not the Expo project. It is distributed with the Android app on Google Play. It shows a short today list. Changes still need the Android phone nearby. Expo covers the Android app. The extra technology is Kotlin and Wear OS, plus the link to that Android app.
 
-## Not shipped
+### Gmail add-on
 
-Linux: no separate Linux download. Someone on Linux opens the website.
+A Gmail add-on is possible later. It turns a message into an event. It is separate from the Expo app. It is distributed through its store listing. Expo does not build a Gmail add-on. The extra piece is the add-on package and the store listing.
 
-Safari: no Safari extension. Someone on Safari on a Mac opens the same website. Chrome, Firefox, and Edge are the only browsers that get the toolbar button.
+### Outlook add-in
 
-Gmail: Daily Plan does not add a button inside Gmail. A meeting already on a connected calendar would show up through the calendar connection, which is still later. A mail add-on is only for a plan that is still an email, and it is not in this plan.
-
-Outlook: Daily Plan does not add a button inside Outlook. A meeting already on a connected calendar would show up through the calendar connection, which is still later. A mail add-on is only for a plan that is still an email, and it is not in this plan.
+An Outlook add-in is possible later. It turns a message into an event. It is separate from the Expo app. It is distributed through its store listing. Expo does not build an Outlook add-in. The extra piece is the add-on package and the store listing.
