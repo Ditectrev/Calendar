@@ -42,10 +42,10 @@ Wear OS comes later as a separate watch app, not the Expo project. It is distrib
 
 ## Not shipped
 
-Linux does not get its own app, because people on Linux use the web app.
+Linux: no separate Linux download. Someone on Linux opens the website.
 
-There is no Safari extension, because Safari on Mac uses the web app and the extension ships only for Chrome, Firefox, and Edge.
+Safari: no Safari extension. Someone on Safari on a Mac opens the same website. Chrome, Firefox, and Edge are the only browsers that get the toolbar button.
 
-Daily Plan does not ship a Gmail app, because a Gmail add-on is not one of the platforms in this plan.
+Gmail: Daily Plan does not add a button inside Gmail. A meeting already on a connected calendar would show up through the calendar connection, which is still later. A mail add-on is only for a plan that is still an email, and it is not in this plan.
 
-Daily Plan does not ship an Outlook app, because an Outlook add-in is not one of the platforms in this plan.
+Outlook: Daily Plan does not add a button inside Outlook. A meeting already on a connected calendar would show up through the calendar connection, which is still later. A mail add-on is only for a plan that is still an email, and it is not in this plan.
