@@ -2,7 +2,7 @@
 
 Written 18 December 2026, updated 19 December 2026. This note says where Daily Plan ships, how each place is distributed, what Expo covers, and what else the Expo codebase needs.
 
-Expo builds apps for iPhone, iPad, Android, and the web. It does not build a Mac app, a Windows app, a browser extension, or an Apple Watch app.
+Expo builds apps for iPhone, iPad, Android, and the web. It does not build a Mac app, a Windows app, a browser extension, an Apple Watch app, or a Wear OS app.
 
 ## First release
 
@@ -18,7 +18,7 @@ iPad uses the same App Store app. Expo already marks the iOS app as supporting t
 
 ## Later
 
-Later releases stay on the Expo project, except Apple Watch.
+Later releases stay on the Expo project, except Apple Watch and Wear OS.
 
 ### Desktop web
 
@@ -26,7 +26,7 @@ The web app is distributed as a website. It is for desktop browsers only: Chrome
 
 ### Mac and Windows
 
-The Mac app and the Windows app are distributed as a desktop shell. Expo does not build a Mac app or a Windows app. Expo does build the web export. The extra piece is a desktop shell that opens that export in a window on Mac and on Windows.
+The Mac app and the Windows app are distributed as a desktop shell. Expo does not build a Mac app or a Windows app. Expo does build the web export. The desktop shell is not chosen yet. Electron and Tauri are the two ways. Each opens the Expo web export in a Mac or Windows window.
 
 ### Browser extension
 
@@ -35,6 +35,10 @@ The browser extension is distributed for Chrome, Firefox, and Edge, through each
 ### Apple Watch
 
 Apple Watch comes later as a separate Swift app, not the Expo project. It is distributed with the iPhone app on the App Store. It shows a short today list. Changes still need the iPhone nearby. Expo covers the iPhone app. The extra technology is Swift and watchOS, plus the link from the watch to that iPhone app.
+
+### Wear OS
+
+Wear OS comes later as a separate watch app, not the Expo project. It is distributed with the Android app on Google Play. It shows a short today list. Changes still need the Android phone nearby. Expo covers the Android app. The extra technology is Kotlin and Wear OS, plus the link to that Android app.
 
 ## Not shipped
 
@@ -45,5 +49,3 @@ There is no Safari extension, because Safari on Mac uses the web app and the ext
 Daily Plan does not ship a Gmail app, because a Gmail add-on is not one of the platforms in this plan.
 
 Daily Plan does not ship an Outlook app, because an Outlook add-in is not one of the platforms in this plan.
-
-Wear OS does not get its own app, because the later watch app is Apple Watch only.
