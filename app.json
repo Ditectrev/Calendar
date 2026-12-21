@@ -9,7 +9,11 @@
     "scheme": "dailyplan",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.ditectrev.dailyplan"
+      "bundleIdentifier": "com.ditectrev.dailyplan",
+      "infoPlist": {
+        "NSSpeechRecognitionUsageDescription": "Daily Plan uses speech recognition on this phone to write a sentence you can edit before saving.",
+        "NSMicrophoneUsageDescription": "Daily Plan uses the microphone so you can speak a sentence. The words stay in the box for you to edit before saving."
+      }
     },
     "android": {
       "package": "com.ditectrev.dailyplan",
@@ -19,7 +23,10 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -40,6 +47,17 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "3065885a-2940-41b4-b2ec-39585e6ddf61"
+      }
+    },
+    "owner": "ditectrev-organization"
   }
 }
