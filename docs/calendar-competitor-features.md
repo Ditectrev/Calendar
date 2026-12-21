@@ -1,6 +1,6 @@
 # Daily Plan and calendar competitors
 
-Written 19 December 2026 from the Todoist, Fantastical, and Structured comparisons of 18 December 2026. Competitor paid gates were checked again on 19 December 2026 on Todoist's pricing and plans pages, Flexibits' pricing table, and Structured's free-versus-Pro help. Tiimo was added on 21 December 2026 as the visual reference, from Tiimo's site, FAQ, product pages, US App Store listing, Mac App Store listing, and Google Play listing. Daily Plan is the local phone calendar. This note says what it already has, which of those apps' calendar features it could still add, what to leave out, which later features could sit in a future paid tier, and which look Daily Plan takes from Tiimo.
+Written 19 December 2026 from the Todoist, Fantastical, and Structured comparisons of 18 December 2026. Competitor paid gates were checked again on 19 December 2026 on Todoist's pricing and plans pages, Flexibits' pricing table, and Structured's free-versus-Pro help. Tiimo was added on 21 December 2026 as the visual reference. Daily Plan is the local phone calendar. This note says what it already has, which of those apps' calendar features it could still add, what to leave out, which later features could sit in a future paid tier, and which look Daily Plan takes from Tiimo.
 
 Todoist, Fantastical, and Structured were checked on their own sites on 18 December 2026. Fantastical's phone app is iPhone and iPad; Android phones are listed for 2027. Structured is on both phones. Structured's week view is iPhone and web only. Daily Plan ships iPhone and Android together, so a feature that one of those apps keeps on one phone still belongs on both phones here.
 
@@ -80,40 +80,14 @@ Todoist's pricing table does not list widgets as a paid row. Todoist's widget he
 
 ## Tiimo, the visual reference
 
-Checked 21 December 2026. Tiimo is a visual daily planner. Daily Plan takes its look from Tiimo: the type, the day layout, and the colors worth keeping. TickTick is named below only for how many places one planner can ship.
+Tiimo is the visual reference. It ships on iPhone, iPad, Apple Watch, Android, Mac, and the web.
 
-### Platforms
+Tiimo's site uses Recoleta. The phone app files were not unpacked. Daily Plan will use Fraunces, because Recoleta needs a paid app licence.
 
-Tiimo's public pages name these places.
+Focus is a timer for one task. The person starts the task and stays with the countdown, and can pause or add a minute. Tiimo's free phone apps include the focus timer.
 
-- **iPhone, iPad, and Apple Watch.** The US App Store listing lists iPhone, iPad, and Apple Watch. Compatibility on that page: iOS 18.0 or later, iPadOS 18.0 or later, watchOS 10.0 or later.
-- **Apple Vision.** The same App Store compatibility block lists Apple Vision, visionOS 2.0 or later. Tiimo's FAQ device list does not name Vision.
-- **Mac.** The FAQ lists Mac. The App Store listing is marked Designed for iPad, and Mac requires macOS 15.0 or later and a Mac with an Apple M1 chip or later. That is the iPad app on Apple silicon.
-- **Android.** The current Google Play listing is Tiimo: Daily To Do List, updated 14 December 2026.
-- **Web.** The FAQ says the web planner works in any browser. The FAQ also says the free version is on the iOS and Android apps only, and that the web app needs an active trial or Pro subscription.
-
-The FAQ device list is iOS, Apple Watch, iPad, Android, Mac, and Web. It does not list Windows, Linux, Wear OS, or a browser extension.
-
-### The font
-
-Tiimo's own marketing site uses Recoleta. On 21 December 2026 the stylesheet at tiimoapp.com loaded Recoleta Regular and Recoleta Medium, with Georgia as the fallback, and set much of the body and button text in SF Pro Text. Recoleta is a commercial soft serif by Jorge Cisterna, published by Latinotype in 2018. Latinotype says it is not free for commercial use. An app licence is separate from a desktop or web licence.
-
-The native iPhone and Android apps were not unpacked, so this check does not prove the in-app font files. The web planner's CSS was not read. App Store and Google Play screenshots show a serif on the day name and the focus title. That is a screenshot comparison, not a file inspection.
-
-Daily Plan will use **Fraunces**, the free font close to Recoleta. Fraunces is from Undercase Type, on Google Fonts, under the SIL Open Font License 1.1. It is a warm, low-contrast serif with a Soft axis. It sits in the same soft-serif range as Recoleta. It is a different drawing. Daily Plan currently uses the platform system font. Shipping Recoleta would need a Latinotype app licence. Shipping Fraunces does not.
-
-### Focus
-
-The person starts one task and stays with a countdown. On a scheduled task, Tiimo's focus-timer help says the timer starts when the task begins. The person can pause, resume, add a minute, and drag the timer to the end if the task finishes early. On an Anytime or to-do task, Start task opens the Focus tab. The Focus tab is one current task: the task name, the time range, a progress ring, the remaining time, and a pause button. Tiimo's homepage says the free phone apps include the focus timer. Daily Plan does not have a focus timer yet.
-
-### Day layout and colors worth keeping
-
-Today on Tiimo is a vertical list. The day name sits large at the top. A short week strip sits under it, with the selected day marked. Tasks are grouped as Anytime, then Morning, Noon or Day, Afternoon, and Evening. Each row is a rounded card: a colored circle with an icon, the title, the time range or a duration, and a circle to mark it done. A finished row is struck through. Dark appearance keeps the same cards on a near-black ground.
-
-The marketing site CSS uses near-white `#fcfcfc`, near-black `#161212`, purple `#bcaaff`, light purple `#e2daff`, pink `#ffb2da`, orange `#ff7e49`, and a muted green `#7f9a7a`. Store screenshots show pastel task circles, and a purple progress ring and primary plus button. Those hex values are from the marketing site. Tiimo's customization help says the person can change theme colors and set Light, Dark, or system appearance.
-
-On the marketing site, Recoleta carries the large lines and SF Pro Text carries the smaller UI lines. The store screenshots use the same split: serif for the day name and the focus title, sans for times, section labels, and tab labels.
+Today is a vertical list of rounded cards, with a large day name and a short week strip. Colors are soft pastels, with purple for the main actions, and the same cards on a dark ground.
 
 ## TickTick, platform count only
 
-TickTick's download page lists iOS and iPadOS, Android, Windows, macOS, Linux, a browser extension, and the web app. The US App Store listing for TickTick lists iPhone, iPad, and Apple Watch. The Google Play listing says TickTick syncs across Web, Android, Wear OS Watch, iOS, Mac, and PC. TickTick is the reference for how many places one planner can ship.
+TickTick is the platform-count reference: iPhone, iPad, Apple Watch, Android, Wear OS, Mac, Windows, Linux, a browser extension, and the web.
