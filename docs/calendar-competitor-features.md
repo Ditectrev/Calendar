@@ -1,6 +1,6 @@
 # Daily Plan and calendar competitors
 
-Written 19 December 2026 from the Todoist, Fantastical, and Structured comparisons of 18 December 2026. Competitor paid gates were checked again on 19 December 2026 on Todoist's pricing and plans pages, Flexibits' pricing table, and Structured's free-versus-Pro help. Tiimo was added on 21 December 2026 as the visual reference. Daily Plan is the local phone calendar. This note says what it already has, which of those apps' calendar features it could still add, what to leave out, which later features could sit in a future paid tier, and which look Daily Plan takes from Tiimo.
+Written 19 December 2026 from the Todoist, Fantastical, and Structured comparisons of 18 December 2026. Competitor paid gates were checked again on 19 December 2026 on Todoist's pricing and plans pages, Flexibits' pricing table, and Structured's free-versus-Pro help. Tiimo was added on 21 December 2026 as the visual reference. Missing Tiimo and TickTick features were added the same day. Daily Plan is the local phone calendar. This note says what it already has, which of those apps' calendar features it could still add, what to leave out, which later features could sit in a future paid tier, and which look Daily Plan takes from Tiimo.
 
 Todoist, Fantastical, and Structured were checked on their own sites on 18 December 2026. Fantastical's phone app is iPhone and iPad; Android phones are listed for 2027. Structured is on both phones. Structured's week view is iPhone and web only. Daily Plan ships iPhone and Android together, so a feature that one of those apps keeps on one phone still belongs on both phones here.
 
@@ -48,12 +48,35 @@ Each line names the app that has the feature, then whether it belongs in the fir
 - **An energy total.** Structured. A total for the day, shown with the all-day row. Free on both phones there.
 - **A photo of a paper plan.** Structured. A photo of a paper planner or a handwritten list becomes events. Structured AI, Pro, both phones.
 - **Focus.** Tiimo. Start one task and stay with a countdown. Pause for a break, resume, and add a minute. Tiimo's free phone apps include the focus timer.
+- **Connected calendars.** Tiimo and TickTick. Show another calendar beside the plan. Tiimo imports Google Calendar on both phones. iCloud import is not on Android yet. Outlook or Exchange goes through Google first. TickTick can subscribe to Google, iCloud, Outlook, Exchange, CalDAV, and a calendar URL.
+- **An AI planner.** Tiimo and TickTick. Turn a dump of text into several tasks, with times and steps. Daily Plan already turns one sentence into one event or task.
+- **Subtasks.** Tiimo and TickTick. Steps under a task. Tiimo can put a timer on each step.
+- **Lock Screen widgets, Live Activities, and a focus-timer widget.** Tiimo, and TickTick for Live Activities. Beyond the home-screen today list. A task can be added from the widget. Whether Tiimo has Android widgets is unclear.
+- **Anytime tasks, and grouping the day.** Tiimo. A task with no clock time, and today grouped into morning, afternoon, and evening. Whether Anytime is different from the All day label is unclear.
+- **A morning overview, nudges, and a weekly review.** Tiimo. A morning check-in, motivational nudges, and a Sunday review of the week.
+- **Routines.** Tiimo. Whether a routine is a separate object from a repeating task is unclear.
+- **Mood check-ins.** Tiimo. Log how the person feels, next to the schedule. Tiimo's mood page says this is iOS only.
+- **Several profiles.** Tiimo. More than one schedule on one account.
+- **Tags.** Tiimo and TickTick. A tag on a task.
+- **Day, 3-day, year, and agenda views.** TickTick. Extra views beside the month, today, and week. Agenda on mobile is a list option. Multi-day and multi-week are desktop only.
+- **A habit tracker.** TickTick. Habits shown on the calendar. Whether Tiimo has a named habit tracker is unclear.
+- **Streaks.** Tiimo. Trophies for sessions and completed tasks. Tiimo's streaks page says this is iOS only.
+- **Siri.** Tiimo and TickTick. Add a task by voice through Siri.
+- **Custom icons and a dyslexia-friendly font.** Tiimo. Extra icons beyond the short set. A dyslexia-friendly font; the help page does not name it.
+- **Focus music.** Tiimo. Music during focus. Whether it is on the current Android app is unclear.
+- **Countdown dates.** TickTick. Days until a birthday, anniversary, exam, or deadline.
+- **A Pomodoro timer, with white noise.** TickTick. A second named timer beside Tiimo's focus timer.
+- **Constant, email, and daily review reminders.** TickTick. A reminder that keeps ringing, an email reminder, and a daily reminder to review tasks.
+- **Change one occurrence of a repeating event.** TickTick. Edit this occurrence only, or this and future ones.
+- **Shared lists, attachments, and tasks from email.** TickTick. Share a list, attach a file, and add a task by email. Fantastical invites are a different job.
+- **Statistics.** TickTick and Tiimo. Counts for tasks, focus, and habits. Tiimo names personal insights.
 
 ## What to leave out
 
 - **Todoist projects, boards, teams, and karma.** Those are the task manager. Daily Plan stays a calendar.
 - **Fantastical booking pages.** Openings and Proposals let someone else book a slot. Daily Plan does not become a booking page.
 - **Structured inbox and Replan.** The inbox holds tasks with no day. Replan walks unfinished past tasks. Replan is also absent on Android. Daily Plan keeps unfinished work on today until it is done.
+- **Review today, undated holding places, and task-manager views.** Tiimo's Review today is close to Structured's Replan, already left out. Whether Review today exists on Android is unclear. TickTick's Arrange Tasks panel and Tiimo's to-do tab are the same kind of undated inbox, already left out. TickTick lists, Kanban, Timeline, Eisenhower Matrix, Split View, and Sticky Note are the same kind of task-manager surface as Todoist projects and boards, already left out.
 
 ## What could be in a future paid tier
 
@@ -90,4 +113,4 @@ Today is a vertical list of rounded cards, with a large day name and a short wee
 
 ## TickTick, platform count only
 
-TickTick is the platform-count reference: iPhone, iPad, Apple Watch, Android, Wear OS, Mac, Windows, Linux, a browser extension, and the web.
+TickTick is the platform-count reference: iPhone, iPad, Apple Watch, Android, Wear OS, Mac, Windows, Linux, a browser extension, and the web. TickTick's screens are not a design source. Missing TickTick features are in the could-have list above.
