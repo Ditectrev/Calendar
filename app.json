@@ -29,6 +29,8 @@
       ]
     },
     "web": {
+      "name": "Daily Plan: Week Day Calendar",
+      "shortName": "Daily Plan",
       "favicon": "./assets/favicon.png",
       "bundler": "metro"
     },
