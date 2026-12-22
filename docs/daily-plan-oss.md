@@ -5,7 +5,7 @@ cursor:
 
 # Open source a React Native calendar can rely on
 
-Checked 11 December 2026 against the must-haves in [calendar-requirements.md](calendar-requirements.md) and the Expo pick in [calendar-stack.md](calendar-stack.md). The search was GitHub repository search, repository metadata, and the README or package files named below. Star counts are GitHub `stargazers_count` from that lookup. A "last push" is the repository `pushed_at`, converted to Europe/Amsterdam, unless the row says the date is a commit on one path. Nothing below is a download count or a claim that the library was installed in this app.
+Checked 11 December 2026 against the must-haves in [daily-plan-requirements.md](daily-plan-requirements.md) and the Expo pick in [daily-plan-stack.md](daily-plan-stack.md). The search was GitHub repository search, repository metadata, and the README or package files named below. Star counts are GitHub `stargazers_count` from that lookup. A "last push" is the repository `pushed_at`, converted to Europe/Amsterdam, unless the row says the date is a commit on one path. Nothing below is a download count or a claim that the library was installed in this app.
 
 The app wants one TypeScript client on iPhone and Android: day, week, and month with event titles, two home-screen widgets, Google plus iCloud CalDAV plus Microsoft, and one sentence in English and Portuguese. The libraries below cover those pieces. A full calendar app is the wrong dependency, and none of the maintained ones found here are an Expo app that already does all of this.
 
@@ -91,8 +91,8 @@ Full calendar applications showed up in broader queries and were set aside. The 
 ## Sources
 
 1. GitHub repository metadata and the files cited above, read 11 December 2026. Star counts and `pushed_at` values are from that read.
-2. [calendar-requirements.md](calendar-requirements.md), proposed v1 items 1, 3, 5, 8, and 10.
-3. [calendar-stack.md](calendar-stack.md), the Expo pick and the widget, CalDAV, and chrono notes.
+2. [daily-plan-requirements.md](daily-plan-requirements.md), proposed v1 items 1, 3, 5, 8, and 10.
+3. [daily-plan-stack.md](daily-plan-stack.md), the Expo pick and the widget, CalDAV, and chrono notes.
 4. super-calendar README, including the Expo example note and the comparison with react-native-big-calendar and flash-calendar. https://github.com/afonsojramos/super-calendar
 5. react-native-big-calendar README props table and `package.json` dependencies. https://github.com/acro5piano/react-native-big-calendar
 6. wix/react-native-calendars README, Expo compatibility paragraph. https://github.com/wix/react-native-calendars

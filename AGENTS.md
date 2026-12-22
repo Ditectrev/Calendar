@@ -2,6 +2,8 @@
 
 Phone calendar. Events and tasks stay on the device: `expo-sqlite` on iOS and Android, `localStorage` on web. There is no account, no Appwrite project, and no calendar server. Do not add a backend. Weather on the month card is a labeled stub. Spoken sentences use the phone speech recognizer (`expo-speech-recognition`) and land in the sentence field before save. Do not add a speech account or a paid speech API. Hide the microphone when recognition is unavailable.
 
+The GitHub repository is `Ditectrev/Daily-Plan-Week-Day-Calendar`: https://github.com/Ditectrev/Daily-Plan-Week-Day-Calendar.
+
 This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
 
 ## Expo has changed — do not trust your training data

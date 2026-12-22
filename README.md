@@ -2,6 +2,8 @@
 
 A phone calendar for iOS and Android, built with React Native and Expo. The first version keeps the day on the device. There is no account and no server.
 
+The repository is [Ditectrev/Daily-Plan-Week-Day-Calendar](https://github.com/Ditectrev/Daily-Plan-Week-Day-Calendar).
+
 ## What this version does
 
 - Light, dark, and system themes. System follows the phone.

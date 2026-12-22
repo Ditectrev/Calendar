@@ -1,6 +1,6 @@
 # ASO strategy: a free phone calendar
 
-Written 10 December 2026, from the public US App Store and Google Play pages listed at the end, and from the product note at `/cursor/stores/self/docs/calendar-requirements.md`.
+Written 10 December 2026, from the public US App Store and Google Play pages listed at the end, and from the product note at `docs/daily-plan-requirements.md`.
 
 This is a listing plan for the v1 in that note: a free iPhone and Android calendar with day, week, and month; titles on the month; a dense agenda; one-sentence create; Google, iCloud, and Microsoft on one timeline; calendar sets; per-calendar mute; custom alerts; start and end time zones; unfinished tasks that stay on today; and two widgets.
 

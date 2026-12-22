@@ -5,7 +5,7 @@ cursor:
 
 # Mobile stack
 
-Checked 11 December 2026 against the must-haves in [calendar-requirements.md](calendar-requirements.md). The plain comparison is the table below. NativeScript, Ionic, Flutter, Swift, and Kotlin do not replace React Native on Expo for Daily Plan.
+Checked 11 December 2026 against the must-haves in [daily-plan-requirements.md](daily-plan-requirements.md). The plain comparison is the table below. NativeScript, Ionic, Flutter, Swift, and Kotlin do not replace React Native on Expo for Daily Plan.
 
 **Pick: React Native, on Expo.** One TypeScript app ships the iPhone and Android views and the create/edit path in the same release. The same project also owns the two home-screen widgets, the Google / iCloud / Microsoft sync client, and the English and Portuguese sentence parser.
 
@@ -73,7 +73,7 @@ Every repository was pushed on 11 December 2026. Flutter, React Native, Swift, E
 
 ## Sources
 
-1. Proposed v1 must-haves in [calendar-requirements.md](calendar-requirements.md), in particular items 1, 3, 5, 8, 10, and 11.
+1. Proposed v1 must-haves in [daily-plan-requirements.md](daily-plan-requirements.md), in particular items 1, 3, 5, 8, 10, and 11.
 2. Expo, "iOS widgets and Live Activities are stable in Expo SDK 56," 18 June 2026. https://expo.dev/blog/ios-widgets-and-live-activities-in-expo
 3. Expo SDK 59, Expo Widgets. https://docs.expo.dev/versions/v59.0.0/sdk/widgets/
 4. Google, "Adding a Home Screen widget to your Flutter App," codelab updated 13 November 2026. https://codelabs.developers.google.com/flutter-home-screen-widgets
