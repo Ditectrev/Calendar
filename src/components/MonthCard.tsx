@@ -9,7 +9,6 @@ import {
   View,
 } from 'react-native';
 
-import { WeatherStub } from '@/components/WeatherStub';
 import { NEW_TASK_COLOR, TASK_CHIPS, inkOn, type TaskChip } from '@/model/chips';
 import { formatLongDate, formatMonthTitle, monthGrid, parseISO, type MonthCell } from '@/model/dates';
 import { dayOccurrences } from '@/model/schedule';
@@ -149,7 +148,6 @@ export function MonthCard({ cursor, today, items, onShift, onToday, onApply, onR
             </Pressable>
           </View>
         </View>
-        <WeatherStub />
       </View>
       <View style={styles.body}>
         <View pointerEvents="none" style={styles.rings}>

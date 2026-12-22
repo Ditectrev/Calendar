@@ -15,7 +15,6 @@ import {
 
 import { ArcCheck, StrikeTitle } from '@/components/DrawnStrike';
 import { TaskMark } from '@/components/TaskMark';
-import { WeatherStub } from '@/components/WeatherStub';
 import { useItems } from '@/data/ItemsProvider';
 import { TASK_CHIPS, inkOn } from '@/model/chips';
 import { formatMinutes, formatMonthTitle, parseISO, todayISO } from '@/model/dates';
@@ -133,7 +132,6 @@ export function TodayPlan() {
                 {plans} {plans === 1 ? 'plan' : 'plans'}
               </Text>
             </View>
-            <WeatherStub />
           </View>
           <View style={styles.body}>
             <View pointerEvents="none" style={styles.rings}>
