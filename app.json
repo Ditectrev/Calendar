@@ -11,6 +11,7 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.ditectrev.dailyplan",
       "infoPlist": {
+        "CFBundleName": "Daily Plan: Week Day Calendar",
         "NSSpeechRecognitionUsageDescription": "Daily Plan uses speech recognition on this phone to write a sentence you can edit before saving.",
         "NSMicrophoneUsageDescription": "Daily Plan uses the microphone so you can speak a sentence. The words stay in the box for you to edit before saving."
       }
