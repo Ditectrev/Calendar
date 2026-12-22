@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Daily Plan",
+    "name": "Daily Planner",
     "slug": "daily-plan",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -11,8 +11,8 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.ditectrev.dailyplan",
       "infoPlist": {
-        "NSSpeechRecognitionUsageDescription": "Daily Plan uses speech recognition on this phone to write a sentence you can edit before saving.",
-        "NSMicrophoneUsageDescription": "Daily Plan uses the microphone so you can speak a sentence. The words stay in the box for you to edit before saving."
+        "NSSpeechRecognitionUsageDescription": "Daily Planner uses speech recognition on this phone to write a sentence you can edit before saving.",
+        "NSMicrophoneUsageDescription": "Daily Planner uses the microphone so you can speak a sentence. The words stay in the box for you to edit before saving."
       }
     },
     "android": {
@@ -39,8 +39,8 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "Daily Plan uses the microphone so you can speak a sentence. The words stay in the box for you to edit before saving.",
-          "speechRecognitionPermission": "Daily Plan uses speech recognition on this phone to write a sentence you can edit before saving."
+          "microphonePermission": "Daily Planner uses the microphone so you can speak a sentence. The words stay in the box for you to edit before saving.",
+          "speechRecognitionPermission": "Daily Planner uses speech recognition on this phone to write a sentence you can edit before saving."
         }
       ],
       "@react-native-community/datetimepicker"

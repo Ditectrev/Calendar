@@ -6,7 +6,7 @@ This is a listing plan for the v1 in that note: a free iPhone and Android calend
 
 Numbers below are labels those store pages displayed on 10 December 2026 (ratings, a download bucket, a chart slot). They are not search volumes, keyword-difficulty scores, or a forecast. Chart slots move. Where a page did not print a figure, it is not here.
 
-The product name is **Daily Plan: Week Day Calendar**, 29 characters, and that exact string is the title on both stores. Calendar is already in the title, so the subtitle is **Agenda, tasks, time zones** and does not repeat it. The comparison below is why those words were the ones to keep.
+The product name is **Daily Planner**. The store title on both stores is **Daily Planner: Week Calendar**, 28 characters. Calendar is already in the title, so the subtitle is **Agenda, tasks, time zones** and does not repeat it. The comparison below is why those words were the ones to keep.
 
 ## What the listing is for
 
@@ -50,7 +50,7 @@ Apple's keyword field: up to 100 characters on the search guidance page, and up 
 
 Google Play: title 30 characters or less. Short description 80 characters or less. Full description 4,000. The short description is the first text on the details page. Do not put "Free," rank claims, or emoji in the title. Do not compare the app to other apps, and do not use repetitive keyword lists. Do not paste the short description again as the first lines of the full description. Screenshots must not carry "Best," "#1," price, or "download now," and stuffing keywords into the screenshot text is called out as useless. Trademark use that makes a shopper think Google, Apple, or Microsoft made the app is a separate intellectual-property rule. [15][16][17][18]
 
-Practical consequence: **Daily Plan: Week Day Calendar** on both stores. The services you connect to can be named once, as accounts the user already has, in the long description. They stay out of the title, subtitle, short description, keyword field, icon, and screenshots. If a reviewer or a rights holder objects to that one sentence, replace it with "Add a calendar account you already have" and change nothing else.
+Practical consequence: **Daily Planner: Week Calendar** on both stores. The services you connect to can be named once, as accounts the user already has, in the long description. They stay out of the title, subtitle, short description, keyword field, icon, and screenshots. If a reviewer or a rights holder objects to that one sentence, replace it with "Add a calendar account you already have" and change nothing else.
 
 ## Search interest
 
@@ -122,13 +122,13 @@ Category on both stores: **Productivity**. That is the category printed on every
 
 ### Title (both stores, 30 characters)
 
-App Store and Play file the same string. It is the product name.
+App Store and Play file the same string. The product name on the home screen is Daily Planner.
 
-**Daily Plan: Week Day Calendar**
+**Daily Planner: Week Calendar**
 
-29 characters, colon included. Apple's name field and Play's app title both allow 30. [13][16] "Daily Planner: Day Week Calendar" was 32 and did not fit. Dropping the "er" in Planner is what brings the whole phrase, including Calendar, inside the cap. The words run Week then Day because Google Suggest favors "week day" over "day week," and those suggestions are printable calendars and templates.
+28 characters, colon included. Apple's name field and Play's app title both allow 30. [13][16] "Daily Planner: Week Day Calendar" and "Daily Planner: Day Week Calendar" are both 32 and do not fit. Dropping Day is what brings Daily Planner, Week, and Calendar inside the cap. Week stays in the title because Google Suggest favors "week day" over "day week," and those suggestions are printable calendars and templates. Day remains a view in the app, and it moves to the keyword field.
 
-Daily Planner is the phrase that led the five-term Trends chart. Day and week are the view words. Calendar is the category word, and Apple's bare listing still owns that word alone. The Play short description starts with this same 29-character title. [15]
+Daily Planner is the phrase that led the five-term Trends chart. Week is the view word that still fits. Calendar is the category word, and Apple's bare listing still owns that word alone. The Play short description starts with this same 28-character title. [15]
 
 A web search on 10 December 2026 did not find a phone app whose title is only Daily Planner. Simple Calendar's title is "Simple Calendar Daily Planner," and other listings use Daily Planner as a subtitle or a description. These titles were not used because a listing already has them, or the Trends related queries were a different product: Agenda Calendar, Today Calendar, Dayline, Timeline Calendar, One Calendar, Week Calendar, Day Agenda, Daily Schedule, Calendar: Daily Agenda Planner, Calendar: Schedule Planner, Weekly Agenda Planner, Calenday, Solarday, Showtitle, and Cedar. [32][33]
 
@@ -143,11 +143,11 @@ Leave these titles unused. They collide with a listing that already exists, or t
 
 Also leave out of the title: Free, Best, Pro, AI, Reminders, Todo. "Free" is price, which both stores restrict in the title. "AI" describes a feature this version does not claim. "Reminders" is the name of Apple's app and the first word of Fantastical's subtitle; this v1 does not sync Apple Reminders.
 
-Daily, plan, day, week, and calendar are already in the title, so they are not repeated in the keyword field. Recount in App Store Connect before submitting. The Connect help page measures bytes.
+Daily, planner, week, and calendar are already in the title, so they are not repeated in the keyword field. Day is a view word that no longer fits in the title, so it is in the keyword field. Recount in App Store Connect before submitting. The Connect help page measures bytes.
 
 ### Subtitle (App Store only, 30 characters)
 
-The subtitle sits under **Daily Plan: Week Day Calendar**. It does not repeat daily, plan, day, week, or calendar. Apple indexes the name and the subtitle together, and a repeated word here would push out a feature word.
+The subtitle sits under **Daily Planner: Week Calendar**. It does not repeat daily, planner, week, or calendar. Apple indexes the name and the subtitle together, and a repeated word here would push out a feature word.
 
 Primary, 25 characters:
 
@@ -171,9 +171,9 @@ Day, week, and month in portrait, with the event name on the month. Type one sen
 
 ### Short description (Play only, 80 characters)
 
-Primary, 80 characters. It starts with the same title, then the month, the typed sentence, and the task that stays on today. With a period after "today" the line is 81, which Play rejects, so the filed line stops on "today".
+Primary, 79 characters. It starts with the same title, then the month, the typed sentence, and the task that stays on today. With a period after "today" the line is 80, which Play still allows. The filed line keeps the earlier stop on "today".
 
-Daily Plan: Week Day Calendar. Month with event names. Type it. Tasks stay today
+Daily Planner: Week Calendar. Month with event names. Type it. Tasks stay today
 
 The Play full description starts with different sentences. Google's listing guidance says not to repeat the short description in the full description, and not to stamp the same line across the feature graphic and the screenshots. [16][17]
 
@@ -204,28 +204,28 @@ Portuguese: the v1 requirement is that date and time phrases parse in Portuguese
 
 ## Keyword field (App Store, hidden)
 
-The title is "Daily Plan: Week Day Calendar" and the subtitle is "Agenda, tasks, time zones." Those already contribute: daily, plan, day, week, calendar, agenda, tasks, time, zones. Category contributes productivity. Do not repeat them. Do not add "app." `planner` is a different word from `plan`, and it is the word the Trends chart measured, so it is in the field.
+The title is "Daily Planner: Week Calendar" and the subtitle is "Agenda, tasks, time zones." Those already contribute: daily, planner, week, calendar, agenda, tasks, time, zones. Category contributes productivity. Do not repeat them. Do not add "app." `day` is a view word that no longer fits in the title, so it is in the field. `plan` is a different word from `planner`, so it is in the field as well.
 
-Paste this, 78 characters, 78 bytes in ASCII:
+Paste this, 79 characters, 79 bytes in ASCII:
 
 ```
-planner,month,schedule,widget,alert,shared,timezone,todo,event,location,repeat
+day,plan,month,schedule,widget,alert,shared,timezone,todo,event,location,repeat
 ```
 
-That leaves 22 characters. Leave them empty until a review or a support note shows a phrase people actually use. Do not spend them on a competitor's name. Do not add `plan`, `daily`, `day`, `week`, or `calendar` back.
+That leaves 21 characters. Leave them empty until a review or a support note shows a phrase people actually use. Do not spend them on a competitor's name. Do not add `planner`, `daily`, `week`, or `calendar` back.
 
-If the subtitle is switched to "Type it. See the month.", delete `month,` and add `,agenda,tasks,zones`. Calendar stays out, because it is in the title. That lands at 91 characters. Recount in App Store Connect.
+If the subtitle is switched to "Type it. See the month.", delete `month,` and add `,agenda,tasks,zones`. Calendar stays out, because it is in the title. That lands at 92 characters. Recount in App Store Connect.
 
 ### Worth using, because the product does the thing and the word is generic
 
 | Theme | Where it goes | Why it is in the plan |
 | --- | --- | --- |
-| daily, plan, day, week, calendar | Title | The 29-character name fits both title fields. Daily Planner led the Trends chart; "plan" is what lets Calendar stay in the same title. Day and week are the two views. [21][22] |
-| planner | Keyword field | The Trends word. It is not the word `plan` already in the title, so Apple’s no-repeat rule does not remove it. |
+| daily, planner, week, calendar | Title | The 28-character name fits both title fields. Daily Planner led the Trends chart. Week is the view word that still fits beside Calendar. [21][22] |
+| day, plan | Keyword field | Day is a view that no longer fits in the title. `plan` is not the word `planner` already in the title, so Apple’s no-repeat rule does not remove it. |
 | agenda | Subtitle | The dense list the requirements note treats as a must-have. Calendar is already in the title, so the subtitle does not repeat it. The Trends queries for "agenda calendar" were Google Agenda. [30] |
 | tasks, todo | Subtitle, and `todo` in the keyword field | Unfinished tasks stay on today. Fantastical already occupies "Todo List" in its subtitle, so the keyword is support, not a claim that we outrank them. |
 | time zones, timezone | Subtitle, plus the closed compound in the keyword field | Flights and cross-zone meetings are the cases people describe. The closed compound is a different string from the two subtitle words. |
-| month | Keyword field | The month view, with the event name in the cell. Day and week are already in the title. |
+| month | Keyword field | The month view, with the event name in the cell. Week is already in the title. Day is in the keyword field. |
 | schedule | Keyword field | Schedule Planner was the software-shaped runner-up. The word stays available without taking the title from Daily Planner. [21] |
 | widget | Keyword field | Two specific widgets, shown in screenshot 8. |
 | alert | Keyword field | Custom lead time, dismiss, snooze. Singular only. |
@@ -243,7 +243,7 @@ If the subtitle is switched to "Type it. See the month.", delete `month,` and ad
 | weather, openings, proposals, watch, complications | Fantastical's description and later-or-never for this v1. The watch is explicitly after phone sync is trustworthy. |
 | AI, GPT, intelligent, magic | The parser is a sentence that fills fields. The listing should say that. |
 | free, cheap, best, #1, alternative | Price and unverifiable claims. Both stores restrict them in titles, subtitles, and screenshots. The store already prints Free. |
-| a second copy of plan, daily, day, week, or calendar | Already in the title. Apple says not to repeat a word from the name. The paper-planner queries are a known mismatch; the first screenshot is the filter. `planner` stays in the keyword field because it is not the same word as `plan`. |
+| a second copy of planner, daily, week, or calendar | Already in the title. Apple says not to repeat a word from the name. The paper-planner queries are a known mismatch; the first screenshot is the filter. `plan` stays in the keyword field because it is not the same word as `planner`. `day` stays in the keyword field because it no longer fits in the title. |
 | app, productivity, the, and | Apple tells you these add nothing. Productivity is already the category. |
 | Android, iPhone, Googlebook | Apple's guideline 2.3.10: metadata for the Apple platforms should not carry other platforms' names. [12] Say "phone" and "home screen." |
 
@@ -306,10 +306,10 @@ The store gap that is actually open: Fantastical's Play listing tells phone user
 
 ## Filing checklist
 
-1. Title on both stores: `Daily Plan: Week Day Calendar` (29 characters). Developer name is the real publisher, not "Calendar" and not a competitor.
+1. Title on both stores: `Daily Planner: Week Calendar` (28 characters). Developer name is the real publisher, not "Calendar" and not a competitor.
 2. Category: Productivity. Price: Free, with no in-app purchase until a later paid tier exists. The price is the store's label. It is not a word in the title, subtitle, short description, or screenshots.
-3. App Store subtitle: `Agenda, tasks, time zones` (25 characters). Promotional text: the 151-character paragraph above. Keyword field: the 78-character string above. Daily, plan, day, week, and calendar are already in the title, so they are not in that list. Confirm the byte count in App Store Connect.
-4. Play short description: `Daily Plan: Week Day Calendar. Month with event names. Type it. Tasks stay today` (80 characters). Full description starts at the day/week/month paragraph, not at the short description.
+3. App Store subtitle: `Agenda, tasks, time zones` (25 characters). Promotional text: the 151-character paragraph above. Keyword field: the 79-character string above. Daily, planner, week, and calendar are already in the title, so they are not in that list. Confirm the byte count in App Store Connect.
+4. Play short description: `Daily Planner: Week Calendar. Month with event names. Type it. Tasks stay today` (79 characters). Full description starts at the day/week/month paragraph, not at the short description.
 5. Ship the eight screenshots and the Play feature graphic with the sample data in the table. English UI on the English pages.
 6. Turn the review prompt on only after sync, month, and a saved sentence have all succeeded.
 7. Read the first reviews before changing subtitle or keywords. Fix a broken first screenshot or a sync failure before touching the field.
