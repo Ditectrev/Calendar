@@ -7,12 +7,11 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
   View,
   type ViewStyle,
 } from 'react-native';
 
+import { AnimatedText, Text, TextInput } from '@/components/AppText';
 import { ArcCheck, StrikeTitle } from '@/components/DrawnStrike';
 import { TaskMark } from '@/components/TaskMark';
 import { useItems } from '@/data/ItemsProvider';
@@ -171,7 +170,7 @@ export function TodayPlan() {
               />
               <Animated.View pointerEvents="none" style={[styles.placeholder, { transform: [{ translateX: shift }] }]}>
                 <Text style={[styles.searchIcon, { color: colors.muted }]}>⌕</Text>
-                <Animated.Text style={[styles.placeholderText, { color: colors.muted, opacity: textFade }]}>Search</Animated.Text>
+                <AnimatedText style={[styles.placeholderText, { color: colors.muted, opacity: textFade }]}>Search</AnimatedText>
               </Animated.View>
             </View>
             {warning ? <Text style={[styles.warning, { color: colors.event }]}>{warning}</Text> : null}

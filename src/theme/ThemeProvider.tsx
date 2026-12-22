@@ -30,6 +30,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     if (Platform.OS !== 'web' || typeof document === 'undefined') return;
     document.body.style.backgroundColor = colors.bg;
     document.body.style.margin = '0';
+    document.body.style.fontFamily = 'Fraunces, serif';
     const id = 'daily-plan-focus';
     let style = document.getElementById(id);
     if (!style) {

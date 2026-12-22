@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
+import { Text } from '@/components/AppText';
 import { formatLongDate, parseISO, weekOf } from '@/model/dates';
 import { useTheme } from '@/theme/ThemeProvider';
 
