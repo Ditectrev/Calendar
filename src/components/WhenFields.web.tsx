@@ -1,6 +1,7 @@
 import { createElement, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
+import { Text } from '@/components/AppText';
 import { DateStrip } from '@/components/DateStrip';
 import { addDays, formatMinutes, formatPickerDate, isISODate } from '@/model/dates';
 import type { Kind } from '@/model/types';
@@ -33,7 +34,7 @@ export function WhenFields({
     color: colors.ink,
     fontSize: 16,
     padding: '0 12px',
-    fontFamily: 'inherit',
+    fontFamily: 'Fraunces',
   };
 
   return (

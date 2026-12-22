@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 
+import { AnimatedText } from '@/components/AppText';
+
 const SIZE = 25;
 
 type ArcEdge = 'top' | 'left' | 'bottom' | 'right';
@@ -70,7 +72,7 @@ export function StrikeTitle({
 
   return (
     <View style={[styles.titleWrap, centered && styles.titleCentered]}>
-      <Animated.Text style={[styles.title, { color: ink, opacity: fade }]}>{title}</Animated.Text>
+      <AnimatedText style={[styles.title, { color: ink, opacity: fade }]}>{title}</AnimatedText>
       <Animated.View pointerEvents="none" style={[styles.line, { width, backgroundColor: mark }]} />
     </View>
   );
@@ -164,9 +166,9 @@ function CheckMark({ done, color }: { done: boolean; color: string }) {
   }, [done, mark]);
 
   return (
-    <Animated.Text pointerEvents="none" style={[styles.mark, { color, transform: [{ scale: mark }] }]}>
+    <AnimatedText pointerEvents="none" style={[styles.mark, { color, transform: [{ scale: mark }] }]}>
       ✔
-    </Animated.Text>
+    </AnimatedText>
   );
 }
 

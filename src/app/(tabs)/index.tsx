@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { Text } from '@/components/AppText';
 import { MonthCard } from '@/components/MonthCard';
 import { useItems } from '@/data/ItemsProvider';
 import { shiftMonth, todayISO } from '@/model/dates';

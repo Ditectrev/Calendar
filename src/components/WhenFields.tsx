@@ -1,7 +1,8 @@
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
+import { Text } from '@/components/AppText';
 import { DateStrip } from '@/components/DateStrip';
 import { addDays, formatMinutes, formatPickerDate, iso, parseISO } from '@/model/dates';
 import type { Kind } from '@/model/types';

@@ -4,11 +4,10 @@ import {
   Easing,
   Pressable,
   StyleSheet,
-  Text,
-  TextInput,
   View,
 } from 'react-native';
 
+import { AnimatedText, Text, TextInput } from '@/components/AppText';
 import { NEW_TASK_COLOR, TASK_CHIPS, inkOn, type TaskChip } from '@/model/chips';
 import { formatLongDate, formatMonthTitle, monthGrid, parseISO, type MonthCell } from '@/model/dates';
 import { dayOccurrences } from '@/model/schedule';
@@ -421,7 +420,7 @@ function DayCell({
             ]}
           />
         ) : null}
-        <Animated.Text
+        <AnimatedText
           style={[
             styles.dayLabel,
             { color: ink, textDecorationLine: isToday ? 'underline' : 'none' },
@@ -429,7 +428,7 @@ function DayCell({
           ]}
         >
           {parseISO(cell.date).d}
-        </Animated.Text>
+        </AnimatedText>
         {busy && !filled ? <View style={[styles.tick, { backgroundColor: paper.today }]} /> : <View style={styles.tickSpacer} />}
       </Pressable>
     </Animated.View>
@@ -561,7 +560,7 @@ function SlideChip({
   const ink = plain ? '#6B645C' : inkOn(color);
   const body = children ?? (
     <Animated.View style={[styles.chipLabel, { transform: [{ translateX: nudge }] }]}>
-      <Animated.Text style={[styles.check, { color: ink, opacity: tick, transform: [{ scale: tick }] }]}>✓</Animated.Text>
+      <AnimatedText style={[styles.check, { color: ink, opacity: tick, transform: [{ scale: tick }] }]}>✓</AnimatedText>
       <Text style={[styles.chipText, { color: ink }, plain && styles.plainText]}>{label}</Text>
     </Animated.View>
   );
