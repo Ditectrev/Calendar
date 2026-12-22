@@ -11,14 +11,18 @@
       "supportsTablet": true,
       "icon": "./assets/ios-icon.png",
       "bundleIdentifier": "com.ditectrev.dailyplan",
+      "version": "1.0.0",
+      "buildNumber": "2",
       "infoPlist": {
         "CFBundleName": "Daily Plan: Week Day Calendar",
         "NSSpeechRecognitionUsageDescription": "Daily Plan uses speech recognition on this phone to write a sentence you can edit before saving.",
-        "NSMicrophoneUsageDescription": "Daily Plan uses the microphone so you can speak a sentence. The words stay in the box for you to edit before saving."
+        "NSMicrophoneUsageDescription": "Daily Plan uses the microphone so you can speak a sentence. The words stay in the box for you to edit before saving.",
+        "NSPhotoLibraryUsageDescription": "Daily Plan does not open or save your photos. This notice is required because a library included with the app can check photo library permission."
       }
     },
     "android": {
       "package": "com.ditectrev.dailyplan",
+      "version": "1.0.0",
       "adaptiveIcon": {
         "backgroundColor": "#EFEAE3",
         "foregroundImage": "./assets/android-icon-foreground.png",
