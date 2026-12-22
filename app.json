@@ -9,6 +9,7 @@
     "scheme": "dailyplan",
     "ios": {
       "supportsTablet": true,
+      "icon": "./assets/ios-icon.png",
       "bundleIdentifier": "com.ditectrev.dailyplan",
       "infoPlist": {
         "CFBundleName": "Daily Plan: Week Day Calendar",
@@ -46,7 +47,19 @@
           "speechRecognitionPermission": "Daily Plan uses speech recognition on this phone to write a sentence you can edit before saving."
         }
       ],
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#EFEAE3",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "dark": {
+            "image": "./assets/splash-icon-dark.png",
+            "backgroundColor": "#11100E"
+          }
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
