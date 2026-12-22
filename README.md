@@ -1,4 +1,4 @@
-# Daily Plan
+# Daily Plan: Week Day Calendar
 
 A phone calendar for iOS and Android, built with React Native and Expo. The first version keeps the day on the device. There is no account and no server.
 
